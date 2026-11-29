@@ -4,26 +4,6 @@
    ========================================================================== */
 
 /* Keyframe Definitions */
-@keyframes pulseDot {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.4);
-    opacity: 0.6;
-  }
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 15px -3px rgba(16, 185, 129, 0.25);
-  }
-  50% {
-    box-shadow: 0 0 26px 2px rgba(16, 185, 129, 0.55);
-  }
-}
-
 @keyframes floatSlow {
   0%, 100% {
     transform: translateY(0px);
@@ -365,12 +345,10 @@ button:hover .hover-arrow-icon {
 .section-kicker::before {
   content: '';
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-primary, #10b981);
-  box-shadow: 0 0 8px var(--accent-primary, #10b981);
-  animation: pulseGlow 2.5s infinite ease-in-out;
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
 }
 
 /* Button Active Press Micro-Interaction */
