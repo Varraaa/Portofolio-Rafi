@@ -17,6 +17,7 @@ const ASSETS_TO_CACHE = [
   'js/main.js',
   'js/animations.js',
   'js/projects.js',
+  'js/motion.js',
   'manifest.json',
   'assets/jas.jpeg'
 ];
