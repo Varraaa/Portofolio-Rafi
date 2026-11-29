@@ -1,4 +1,4 @@
-# 🌐 Personal Portfolio — Muhammad Rafi Hibatulloh (v3.7 Modern Engineering)
+# 🌐 Personal Portfolio — Muhammad Rafi Hibatulloh (v3.8 Zero-Slop Modern Release)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Varraaa/Portofolio-Rafi/main/assets/jas.jpeg" alt="Muhammad Rafi Hibatulloh" width="120" style="border-radius: 50%;" />
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Varraaa/Portofolio-Rafi"><img src="https://img.shields.io/badge/Release-v3.7_Modern-10b981?style=for-the-badge&logo=git&logoColor=white" alt="Status"></a>
+  <a href="https://github.com/Varraaa/Portofolio-Rafi"><img src="https://img.shields.io/badge/Release-v3.8_Modern-10b981?style=for-the-badge&logo=git&logoColor=white" alt="Status"></a>
   <a href="https://github.com/Varraaa"><img src="https://img.shields.io/badge/GitHub-Varraaa-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
   <a href="https://wa.me/6281297577567"><img src="https://img.shields.io/badge/WhatsApp-Contact_Me-25D366?style=for-the-badge&logo=whatsapp" alt="WhatsApp"></a>
 </p>
@@ -25,7 +25,16 @@ Website ini dibangun menggunakan prinsip **Vanilla Web Architecture** murni (HTM
 
 ---
 
-## ✨ Fitur & Keunggulan Desain v3.7 (Modern Release)
+## ✨ Fitur & Keunggulan Desain v3.8 (Zero-Slop Modern Release)
+
+- ⏳ **Modern Minimalist Loading Screen**: Layar transisi pembuka modern berdurasi ~3.4 detik saat pertama kali mengakses website atau melakukan refresh halaman, dilengkapi dengan animasi persentase angka real-time, progress line aksen zamrud presisi, dan transisi curtain lift yang elegan ke halaman utama.
+- 📜 **Single Top Reading Progress Bar**: Penghapusan scroll progress ganda di bawah navbar; kini sistem navigasi hanya menggunakan satu garis progres pembacaan ramping di bagian paling atas viewport dengan akselerasi GPU `scaleX()` 60fps.
+- 🎯 **Pure Zero-Slop Architecture**: Pembersihan total dari efek berlebihan khas template AI (AI slop) seperti pendaran neon berlebihan (*radial glow blobs*), titik hijau berdenyut (*pulsing green dots*), partikel dekoratif sparkle, dan grid cetak biru; menghasilkan antarmuka bersih, tenang, editorial, dan berkelas tinggi.
+- 🌊 **Smooth Inertial Scrolling & Subtle Viewport Parallax (`motion.js`)**: Integrasi engine motion ringan tanpa dependensi eksternal yang menghadirkan pergerakan scroll halus pada desktop dan tablet serta efek paralaks kedalaman lembut pada cover hero dan thumbnail kartu proyek.
+- ⚡ **Streamlined Hero & Focused CLI Terminal**: Pembersihan elemen kontak cepat dari hero section untuk memaksimalkan fokus ke pesan utama, serta pemadatan terminal Unix di halaman beranda menjadi 1 tab terfokus (`whoami.sh`) yang bersih.
+- 📱 **Full Mobile & Tablet Responsive Architecture**: Penataan ulang breakpoint tata letak untuk seluruh ukuran layar (Mobile 360px–480px, Tablet 768px–1024px, Desktop 1200px+), drawer navigasi mobile bertema dark ink elegan, tap target yang nyaman, dan animasi entrance tanpa hambatan performa.
+
+### 📦 Riwayat Fitur v3.7
 
 - 🌊 **Coordinate-Aware Soundless Click Ripple Micro-Interactions**: Animasi ripple gelombang sentuh halus berbasis posisi koordinat klik pada seluruh tombol interaktif (`.btn`, `.filter-btn`, `.term-tab`, `.hero-command-pill`, `.hero-quick-prompt`) tanpa efek suara, memberikan umpan balik taktil visual yang presisi dan elegan.
 - 🏷️ **1-Click Technology Tag Filter Navigation**: Interaksi klik langsung pada setiap badge tag teknologi di kartu katalog proyek (`projects.html`) yang secara instan menyaring daftar proyek, memfokuskan bar pencarian, menampilkan toast notifikasi interaktif, dan scroll mulus ke toolbar navigasi.
