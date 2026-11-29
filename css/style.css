@@ -174,18 +174,6 @@ code, pre, .font-mono {
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(16, 185, 129, 0.12);
 }
 
-.scroll-progress-line {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  width: 0%;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-  transition: width 0.1s ease-out;
-  pointer-events: none;
-  z-index: 10;
-}
-
 .navbar-inner {
   display: grid;
   grid-template-columns: 1fr auto 1fr;

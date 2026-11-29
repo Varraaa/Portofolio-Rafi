@@ -31,7 +31,7 @@
       const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (scrollHeight > 0) {
         const scrolled = (window.scrollY / scrollHeight) * 100;
-        progressBar.style.width = Math.min(Math.max(scrolled, 0), 100) + '%';
+        progressBar.style.transform = `scaleX(${Math.min(Math.max(scrolled, 0), 100) / 100})`;
       }
       ticking = false;
     }
