@@ -288,9 +288,10 @@ code, pre, .font-mono {
   top: var(--header-height);
   left: 0;
   width: 100%;
-  background: rgba(15, 23, 42, 0.98);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-medium);
+  background: rgba(10, 11, 14, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding: var(--space-6) var(--space-6);
   display: flex;
   flex-direction: column;
@@ -2548,6 +2549,26 @@ code, pre, .font-mono {
   .hero-title {
     font-size: clamp(2.1rem, 6.5vw, 3.2rem);
     letter-spacing: -0.03em;
+  }
+
+  /* Mobile Timeline & Touch Target Optimization */
+  .timeline {
+    padding-left: var(--space-6);
+  }
+  .timeline-bullet {
+    left: calc(-1 * var(--space-6) - 5px);
+  }
+  .mobile-nav-link {
+    min-height: 44px;
+  }
+  .filter-pills {
+    gap: 8px;
+    width: 100%;
+  }
+  .filter-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    min-height: 38px;
   }
   .stats-grid {
     grid-template-columns: 1fr 1fr;
