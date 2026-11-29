@@ -13,6 +13,8 @@
 (function () {
   'use strict';
 
+  const onReady = window.onPageReady || function (fn) { fn(); };
+
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // --- 1. Top Reading Scroll Progress Bar ---
@@ -68,7 +70,7 @@
       rootMargin: '0px 0px -36px 0px'
     });
 
-    revealTargets.forEach(el => revealObserver.observe(el));
+    onReady(() => revealTargets.forEach(el => revealObserver.observe(el)));
   } else {
     // Fallback: immediate display if reduced motion is requested or unsupported
     document.querySelectorAll(
@@ -173,7 +175,7 @@
   }
 
   if (typedEl) {
-    startTypingSimulation();
+    onReady(startTypingSimulation);
     if (termReplayBtn) {
       termReplayBtn.addEventListener('click', function () {
         startTypingSimulation();
@@ -279,9 +281,9 @@
     }
 
     // 1. Trigger automatically when page initially loads
-    setTimeout(() => {
+    onReady(() => setTimeout(() => {
       statValues.forEach(el => animateCounter(el));
-    }, 300);
+    }, 300));
 
     // 2. Trigger automatically whenever user scrolls into the section
     if (!prefersReduced && 'IntersectionObserver' in window) {

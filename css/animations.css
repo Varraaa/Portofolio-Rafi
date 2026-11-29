@@ -339,6 +339,97 @@ button:hover .hover-arrow-icon {
   transition: transform 0.08s ease !important;
 }
 
+/* ==========================================================================
+   Page Loader (first open / reload, ~3.5s)
+   ========================================================================== */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-canvas, #0a0b0e);
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.page-loader.is-exit {
+  transform: translateY(-100%);
+}
+
+.loader-inner {
+  width: min(340px, 80vw);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-loader.is-exit .loader-inner {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+.loader-brand {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-primary, #f4f4f5);
+}
+
+.loader-brand-text {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: loaderRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+}
+
+.loader-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 18px 0 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim, #71717a);
+  opacity: 0;
+  animation: loaderFade 0.6s ease 0.45s forwards;
+}
+
+.loader-count {
+  color: var(--text-primary, #f4f4f5);
+  font-variant-numeric: tabular-nums;
+}
+
+.loader-track {
+  height: 1px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.loader-bar {
+  display: block;
+  height: 100%;
+  background: var(--accent-primary, #10b981);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@keyframes loaderRise {
+  to { transform: translateY(0); }
+}
+
+@keyframes loaderFade {
+  to { opacity: 1; }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   *,

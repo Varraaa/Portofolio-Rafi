@@ -88,6 +88,31 @@
 </head>
 <body>
 
+  <!-- PAGE LOADER -->
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-brand"><span class="loader-brand-text">Muhammad Rafi<span class="brand-dot">.</span></span></div>
+      <div class="loader-meta">
+        <span>Memuat portofolio</span>
+        <span class="loader-count" id="loader-count">0%</span>
+      </div>
+      <div class="loader-track"><span class="loader-bar" id="loader-bar"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+      var seen = false;
+      try { seen = sessionStorage.getItem('rafi-loaded') === '1'; } catch (e) {}
+      if (seen && nav.type !== 'reload') {
+        var l = document.getElementById('page-loader');
+        if (l) l.parentNode.removeChild(l);
+      } else {
+        document.documentElement.classList.add('is-loading');
+      }
+    })();
+  </script>
+
   <!-- STICKY GLASS NAVBAR -->
   <header class="navbar">
     <div class="container navbar-inner">

@@ -13,6 +13,55 @@
 (function () {
   'use strict';
 
+  // --- 0. Page Loader Controller (~3.5s, first open & reload) ---
+  (function initLoader() {
+    const root = document.documentElement;
+    const loader = document.getElementById('page-loader');
+
+    const finish = function () {
+      root.classList.remove('is-loading');
+      window.__pageReady = true;
+      window.dispatchEvent(new Event('page:ready'));
+    };
+
+    if (!loader || !root.classList.contains('is-loading')) {
+      finish();
+      return;
+    }
+
+    const bar = document.getElementById('loader-bar');
+    const count = document.getElementById('loader-count');
+    const DURATION = 3400;
+    const start = performance.now();
+
+    function tick(now) {
+      const t = Math.min((now - start) / DURATION, 1);
+      // easeInOutCubic: slow start, steady middle, soft landing at 100%
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      if (bar) bar.style.transform = 'scaleX(' + eased + ')';
+      if (count) count.textContent = Math.round(eased * 100) + '%';
+
+      if (t < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        try { sessionStorage.setItem('rafi-loaded', '1'); } catch (e) {}
+        setTimeout(function () {
+          loader.classList.add('is-exit');
+          // let the page start revealing while the curtain lifts
+          setTimeout(finish, 250);
+          setTimeout(function () { loader.remove(); }, 950);
+        }, 200);
+      }
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  /** Run fn once the loader has finished (or immediately if there is none). */
+  window.onPageReady = function (fn) {
+    if (window.__pageReady) fn();
+    else window.addEventListener('page:ready', fn, { once: true });
+  };
+
   // --- 1. Dynamic Footer Year ---
   const yearEl = document.getElementById('year');
   if (yearEl) {
