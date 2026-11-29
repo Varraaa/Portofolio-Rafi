@@ -67,7 +67,7 @@
       });
     }, {
       threshold: 0.12,
-      rootMargin: '0px 0px -36px 0px'
+      rootMargin: '0px 0px -20px 0px'
     });
 
     onReady(() => revealTargets.forEach(el => revealObserver.observe(el)));
