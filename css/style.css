@@ -25,14 +25,6 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   line-height: var(--leading-normal);
-  background-image: 
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.08), transparent 70%),
-    radial-gradient(circle at 100% 30%, rgba(5, 150, 105, 0.04), transparent 50%),
-    radial-gradient(circle at 0% 70%, rgba(16, 185, 129, 0.03), transparent 50%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-  background-attachment: fixed;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -462,7 +454,7 @@ code, pre, .font-mono {
 .card:hover {
   background: var(--bg-surface-elevated);
   border-color: rgba(16, 185, 129, 0.35);
-  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(16, 185, 129, 0.12);
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.7);
 }
 
 .card-flush {
@@ -644,7 +636,7 @@ code, pre, .font-mono {
 
 .hero-tech-marquee-wrapper:hover {
   border-color: rgba(16, 185, 129, 0.35);
-  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6), 0 0 20px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6);
 }
 
 .hero-tech-marquee-track {
@@ -685,7 +677,7 @@ code, pre, .font-mono {
 }
 
 .marquee-bullet {
-  color: var(--accent-primary);
+  color: var(--text-dim);
   font-size: 11px;
   line-height: 1;
   opacity: 0.9;
@@ -900,7 +892,7 @@ code, pre, .font-mono {
 .project-card:hover {
   border-color: rgba(16, 185, 129, 0.4);
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 30px -5px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8);
 }
 
 .project-thumb {
@@ -1273,14 +1265,14 @@ code, pre, .font-mono {
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: #111318;
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7), 0 0 30px -10px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .about-portrait-frame:hover,
 .editorial-portrait:hover {
   border-color: var(--accent-primary);
-  box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.8), 0 0 35px 2px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.8);
   transform: translateY(-4px);
 }
 
@@ -1350,7 +1342,7 @@ code, pre, .font-mono {
   height: 10px;
   border-radius: 50%;
   background: var(--accent-primary);
-  box-shadow: 0 0 10px var(--accent-primary);
+  box-shadow: none;
 }
 
 .timeline-date {
@@ -1669,13 +1661,13 @@ code, pre, .font-mono {
 }
 
 .modal-dialog {
-  background: #0f172a;
+  background: #111318;
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-lg);
   width: 100%;
   max-width: 520px;
   padding: var(--space-8);
-  box-shadow: var(--shadow-lg), 0 0 40px -5px rgba(56, 189, 248, 0.25);
+  box-shadow: var(--shadow-lg);
   animation: modalPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
 }
@@ -1750,7 +1742,7 @@ code, pre, .font-mono {
   border-radius: var(--radius-lg);
   width: 100%;
   max-width: 580px;
-  box-shadow: var(--shadow-lg), 0 0 50px -10px rgba(16, 185, 129, 0.2);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
   animation: modalPopIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1907,7 +1899,7 @@ code, pre, .font-mono {
   width: 40%;
   max-width: 500px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.4), transparent);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* --- Social Media CTA Card Section --- */
@@ -2136,7 +2128,6 @@ code, pre, .font-mono {
 
 .footer-brand-dot {
   color: var(--accent-primary);
-  text-shadow: 0 0 12px var(--accent-primary);
 }
 
 .footer-brand-desc {
@@ -2245,7 +2236,7 @@ code, pre, .font-mono {
 .footer-copy-email-btn:hover {
   background: rgba(56, 189, 248, 0.2);
   border-color: var(--accent-primary);
-  box-shadow: 0 0 14px var(--accent-primary-glow);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -2300,7 +2291,7 @@ code, pre, .font-mono {
 .footer-top-btn:hover {
   border-color: var(--accent-primary);
   color: var(--accent-primary);
-  box-shadow: 0 0 12px var(--accent-primary-glow);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 
@@ -2322,7 +2313,7 @@ code, pre, .font-mono {
   justify-content: center;
   cursor: pointer;
   z-index: 990;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 0 16px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   opacity: 0;
@@ -2392,12 +2383,12 @@ code, pre, .font-mono {
   position: fixed;
   bottom: 86px;
   right: 28px;
-  background: #0f172a;
+  background: #111318;
   border: 1px solid var(--border-accent);
   color: var(--text-primary);
   padding: 12px 20px;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg), var(--shadow-glow-cyan);
+  box-shadow: var(--shadow-lg);
   font-size: var(--text-sm);
   z-index: var(--z-toast);
   transform: translateY(100px);
@@ -2421,7 +2412,7 @@ code, pre, .font-mono {
   left: 0;
   height: 2.5px;
   width: 100%;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-indigo));
+  background: var(--accent-primary);
   animation: toastProgressBar 3s linear forwards;
 }
 
@@ -2648,7 +2639,7 @@ code, pre, .font-mono {
   position: relative;
   background: #0b1220;
   border: 1px solid rgba(56, 189, 248, 0.25);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(56, 189, 248, 0.18);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
 }
 
 .project-qv-close {
