@@ -5,9 +5,9 @@
 
 :root {
   /* Color Palette - Clean Deep Ink & Surfaces */
-  --bg-canvas: #0a0b0e;               /* Deep ink black */
-  --bg-surface: #111318;              /* Surface container */
-  --bg-surface-elevated: #181b22;     /* Card surface */
+  --bg-canvas: #08090c;               /* Deep ink black */
+  --bg-surface: #0f1117;              /* Surface container */
+  --bg-surface-elevated: #161922;     /* Card surface */
   --bg-card: rgba(18, 20, 27, 0.78);
   --bg-card-hover: rgba(26, 29, 39, 0.92);
   --bg-glass: rgba(12, 14, 18, 0.85);
