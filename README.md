@@ -1,4 +1,4 @@
-# 🌐 Personal Portfolio — Muhammad Rafi Hibatulloh (v3.9 Landing Page Architecture)
+# 🌐 Personal Portfolio — Muhammad Rafi Hibatulloh (v4.0 Deep Space Interactive Release)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Varraaa/Portofolio-Rafi/main/assets/jas.jpeg" alt="Muhammad Rafi Hibatulloh" width="120" style="border-radius: 50%;" />
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Varraaa/Portofolio-Rafi"><img src="https://img.shields.io/badge/Release-v3.9_Modern-10b981?style=for-the-badge&logo=git&logoColor=white" alt="Status"></a>
+  <a href="https://github.com/Varraaa/Portofolio-Rafi"><img src="https://img.shields.io/badge/Release-v4.0_Modern-2c67ed?style=for-the-badge&logo=git&logoColor=white" alt="Status"></a>
   <a href="https://github.com/Varraaa"><img src="https://img.shields.io/badge/GitHub-Varraaa-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
   <a href="https://wa.me/6281297577567"><img src="https://img.shields.io/badge/WhatsApp-Contact_Me-25D366?style=for-the-badge&logo=whatsapp" alt="WhatsApp"></a>
 </p>
@@ -25,7 +25,14 @@ Website ini dibangun menggunakan prinsip **Vanilla Web Architecture** murni (HTM
 
 ---
 
-## ✨ Fitur & Keunggulan Desain v3.9 (Landing Page Architecture)
+## ✨ Fitur & Keunggulan Desain v4.0 (Deep Space Interactive Release)
+
+- 🌌 **Deep Space & Starfield Canvas (`#050510`, `#07071a`, `#2c67ed`)**: Latar belakang deep-space navy dengan pendaran nebula lembut serta kanvas animasi bintang berkelip (*starfield*) dan meteor jatuh (*shooting stars*) 60fps.
+- 🪟 **Floating Liquid-Glass Pill Navbar & Frosted Mobile Dropdown**: Bilah navigasi mengambang terpusat dengan efek kaca cair dan dropdown kaca buram di perangkat mobile.
+- 🖼️ **Hero Portrait & Typing Role Simulator**: Bagian hero menampilkan *Welcome to My Portfolio* dengan gradasi biru-cyan-indigo, peran ketikan otomatis, tautan sosial *FIND ME*, dan foto profil resmi (`assets/jas.jpeg`) dalam bingkai orbital.
+- 📊 **About Me, Education & Portfolio Tab Switcher**: Seksi *About Me* 3 kolom, kartu *Education & Experience*, statistik interaktif, serta tab switcher *Portfolio* (`Projects`, `Certificates`, `Tech Stack`) yang terhubung langsung ke halaman lengkap [`projects.html`](projects.html) dan [`certificate.html`](certificate.html).
+
+### 📦 Riwayat Fitur v3.9
 
 - 🧭 **Unified Landing Page + Dedicated Full Directories**: Seluruh bagian utama (`#home`, `#about`, `#projects`, `#certificates`, `#contact`) terintegrasi dalam satu halaman landing page yang mulus, dengan tombol *"Lihat Semua"* yang mengarah langsung ke direktori lengkap [`projects.html`](projects.html) (6 proyek) dan [`certificate.html`](certificate.html) (8 sertifikat PDF).
 - 🪟 **Floating Glass Pill Navbar & Scrollspy**: Bilah navigasi mengambang (*floating glass pill*) dengan sorotan aktif otomatis (*scrollspy*) saat pengguna menggulir setiap section di halaman utama.
