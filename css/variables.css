@@ -5,23 +5,23 @@
 
 :root {
   /* Color Palette - Clean Deep Ink & Surfaces */
-  --bg-canvas: #08090c;               /* Deep ink black */
-  --bg-surface: #0f1117;              /* Surface container */
-  --bg-surface-elevated: #161922;     /* Card surface */
-  --bg-card: rgba(18, 20, 27, 0.78);
-  --bg-card-hover: rgba(26, 29, 39, 0.92);
-  --bg-glass: rgba(12, 14, 18, 0.85);
-  --bg-input: #101217;
+  --bg-canvas: #050510;               /* Deep ink black */
+  --bg-surface: #07071a;              /* Surface container */
+  --bg-surface-elevated: #0c0d24;     /* Card surface */
+  --bg-card: rgba(7, 7, 26, 0.78);
+  --bg-card-hover: rgba(14, 16, 44, 0.92);
+  --bg-glass: rgba(5, 5, 16, 0.72);
+  --bg-input: rgba(7, 7, 26, 0.9);
 
   /* Signature Refined Accent (Muted Emerald / Soft Sage) */
-  --accent-primary: #10b981;          /* Refined Emerald Green (Calm & Non-Neon) */
-  --accent-primary-hover: #34d399;
-  --accent-primary-glow: rgba(16, 185, 129, 0.22);
-  --accent-primary-subtle: rgba(16, 185, 129, 0.10);
+  --accent-primary: #2c67ed;          /* Refined Emerald Green (Calm & Non-Neon) */
+  --accent-primary-hover: #3c84f6;
+  --accent-primary-glow: rgba(29, 78, 216, 0.35);
+  --accent-primary-subtle: rgba(44, 103, 237, 0.14);
 
-  --accent-secondary: #e2e8f0;        /* Crisp monochrome off-white */
-  --accent-secondary-glow: rgba(255, 255, 255, 0.15);
-  --accent-secondary-subtle: rgba(255, 255, 255, 0.06);
+  --accent-secondary: #38bdf8;        /* Crisp monochrome off-white */
+  --accent-secondary-glow: rgba(56, 189, 248, 0.25);
+  --accent-secondary-subtle: rgba(56, 189, 248, 0.12);
 
   --accent-emerald: #10b981;          /* Harmonized soft emerald pulse */
   --accent-emerald-glow: rgba(16, 185, 129, 0.22);
@@ -34,21 +34,21 @@
   --accent-rose-subtle: rgba(248, 113, 113, 0.12);
 
   /* Typography Colors - High-Contrast Editorial */
-  --text-primary: #f4f4f5;            /* Crisp off-white */
-  --text-secondary: #d4d4d8;          /* Light gray */
-  --text-muted: #a1a1aa;              /* Muted secondary */
+  --text-primary: #f0f0ff;            /* Crisp off-white */
+  --text-secondary: #dbeafe;          /* Light gray */
+  --text-muted: #c0c0dc;              /* Muted secondary */
   --text-dim: #71717a;                /* Dim metadata */
-  --text-inverse: #0a0b0e;
+  --text-inverse: #ffffff;
 
   /* Borders & Dividers - Precision Thin Lines */
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-medium: rgba(255, 255, 255, 0.14);
-  --border-focus: rgba(16, 185, 129, 0.45);
-  --border-accent: rgba(16, 185, 129, 0.25);
+  --border-focus: rgba(44, 103, 237, 0.55);
+  --border-accent: rgba(44, 103, 237, 0.32);
 
   /* Typography Scale */
-  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  --font-display: 'Inter', 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   --text-xs: 0.75rem;     /* 12px */

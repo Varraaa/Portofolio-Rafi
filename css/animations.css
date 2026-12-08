@@ -62,7 +62,7 @@
   left: 0;
   width: 100%;
   height: 2px;
-  background: var(--accent-primary, #10b981);
+  background: var(--accent-primary, #2c67ed);
   transform: scaleX(0);
   transform-origin: 0 50%;
   z-index: 99999;
@@ -217,7 +217,7 @@ img.active {
 
 /* Accessible Focus Visible Ring */
 :focus-visible {
-  outline: 2px solid var(--accent-primary, #10b981) !important;
+  outline: 2px solid var(--accent-primary, #2c67ed) !important;
   outline-offset: 3px !important;
 }
 
@@ -256,13 +256,13 @@ button:hover .hover-arrow-icon {
 .contact-channel-card:hover,
 .editorial-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(16, 185, 129, 0.35) !important;
+  border-color: rgba(44, 103, 237, 0.42) !important;
   box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.8) !important;
 }
 
 .stat-item:hover {
   transform: translateY(-4px) scale(1.02);
-  border-color: rgba(16, 185, 129, 0.3) !important;
+  border-color: rgba(44, 103, 237, 0.35) !important;
   box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.7);
 }
 
@@ -292,14 +292,14 @@ button:hover .hover-arrow-icon {
 .about-portrait-frame:hover,
 .editorial-portrait:hover {
   transform: translateY(-5px) scale(1.01);
-  border-color: rgba(16, 185, 129, 0.4);
+  border-color: rgba(44, 103, 237, 0.45);
   box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.85);
 }
 
 /* Social Buttons Interactive Glow */
 .social-cta-btn:hover {
   transform: translateY(-3px) scale(1.01);
-  border-color: rgba(16, 185, 129, 0.4);
+  border-color: rgba(44, 103, 237, 0.45);
   box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.6);
 }
 
@@ -407,7 +407,7 @@ html.is-loading body {
 .loader-bar {
   display: block;
   height: 100%;
-  background: var(--accent-primary, #10b981);
+  background: var(--accent-primary, #2c67ed);
   transform: scaleX(0);
   transform-origin: 0 50%;
 }
