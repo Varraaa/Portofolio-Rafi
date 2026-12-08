@@ -116,15 +116,42 @@
 
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
   const navLinks = document.querySelectorAll('.nav-item, .mobile-nav-link');
+  const isLandingPage = currentPath === '' || currentPath === 'index.html';
 
-  navLinks.forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPath || (currentPath === '' && href === 'index.html')) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
+  if (isLandingPage) {
+    const spySections = Array.from(document.querySelectorAll('main section[id]'));
+    const setActiveHash = (hash) => {
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href') || '';
+        const matches = href === hash || href === `index.html${hash}`;
+        link.classList.toggle('active', matches);
+      });
+    };
+
+    if (spySections.length) {
+      const updateScrollSpy = () => {
+        const scrollPos = window.scrollY + 140;
+        let activeId = spySections[0].id;
+        for (const sec of spySections) {
+          if (sec.offsetTop <= scrollPos) {
+            activeId = sec.id;
+          }
+        }
+        setActiveHash(`#${activeId}`);
+      };
+      window.addEventListener('scroll', updateScrollSpy, { passive: true });
+      updateScrollSpy();
     }
-  });
+  } else {
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href') || '';
+      if (href === currentPath || href.startsWith(currentPath)) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  }
 
   // --- 4. Toast Notification Utility ---
   window.showToast = function (message, duration = 3000, icon = '✓') {
@@ -159,11 +186,13 @@
   };
 
   const commandData = [
-    { label: 'Halaman Utama (Home)', category: 'Navigasi', url: 'index.html', icon: pIcon.home },
-    { label: 'Tentang Saya & Filosofi (About)', category: 'Navigasi', url: 'about.html', icon: pIcon.about },
-    { label: 'Direktori Proyek (Projects)', category: 'Navigasi', url: 'projects.html', icon: pIcon.projects },
-    { label: 'Sertifikat Resmi (Certificate)', category: 'Navigasi', url: 'certificate.html', icon: pIcon.certificate },
-    { label: 'Hubungi Saya (Contact)', category: 'Navigasi', url: 'contact.html', icon: pIcon.contact },
+    { label: 'Beranda (Home)', category: 'Navigasi', url: 'index.html#home', icon: pIcon.home },
+    { label: 'Tentang Saya & Tech Stack (About)', category: 'Navigasi', url: 'index.html#about', icon: pIcon.about },
+    { label: 'Proyek Pilihan (Landing)', category: 'Navigasi', url: 'index.html#projects', icon: pIcon.projects },
+    { label: 'Semua Proyek Lengkap (6 Proyek)', category: 'Halaman Lengkap', url: 'projects.html', icon: pIcon.projects },
+    { label: 'Sertifikat Pilihan (Landing)', category: 'Navigasi', url: 'index.html#certificates', icon: pIcon.certificate },
+    { label: 'Semua Sertifikat Lengkap (8 Sertifikat)', category: 'Halaman Lengkap', url: 'certificate.html', icon: pIcon.certificate },
+    { label: 'Hubungi Saya (Contact)', category: 'Navigasi', url: 'index.html#contact', icon: pIcon.contact },
     { label: 'Dicoding x DBS Foundation Certificate', category: 'Sertifikat', url: 'certificate.html', icon: pIcon.certificate },
     { label: 'Dicoding x PIJAK AI Fundamentals Certificate', category: 'Sertifikat', url: 'certificate.html', icon: pIcon.certificate },
     { label: 'Kantin Ambu POS Proyek', category: 'Proyek', url: 'projects.html', icon: pIcon.projects },
@@ -437,7 +466,7 @@
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
           e.preventDefault();
-          const header = document.querySelector('.site-header');
+          const header = document.querySelector('.navbar');
           const headerOffset = header ? header.offsetHeight + 20 : 80;
           const elementPosition = targetElement.getBoundingClientRect().top;
           const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
