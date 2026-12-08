@@ -174,4 +174,98 @@
   window.addEventListener('load', init);
   (window.onPageReady || function (fn) { fn(); })(init);
   init();
+
+  // ---------------------------------------------------------------------------
+  // 3. Starfield & Shooting Stars Background Canvas (alfari.my.id aesthetic)
+  // ---------------------------------------------------------------------------
+  (function initStarfield() {
+    if (document.getElementById('starfield-canvas')) return;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'starfield-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0, height = 0, dpr = 1;
+    let stars = [];
+    let shooters = [];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = width < 768 ? 55 : 115;
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.35 + 0.3,
+        alpha: Math.random() * 0.65 + 0.2,
+        speed: Math.random() * 0.015 + 0.005,
+        phase: Math.random() * Math.PI * 2,
+        tint: Math.random() > 0.72 ? '160, 196, 255' : '240, 240, 255'
+      }));
+    }
+
+    function spawnShooter() {
+      if (shooters.length >= 2) return;
+      shooters.push({
+        x: Math.random() * width * 0.8 + width * 0.1,
+        y: Math.random() * height * 0.35,
+        len: Math.random() * 90 + 70,
+        vx: -(Math.random() * 5 + 6),
+        vy: Math.random() * 3 + 3,
+        life: 1
+      });
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    let lastShooter = performance.now();
+    function frame(now) {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const s of stars) {
+        const twinkle = 0.55 + 0.45 * Math.sin(now * s.speed * 0.12 + s.phase);
+        ctx.fillStyle = `rgba(${s.tint}, ${(s.alpha * twinkle).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (now - lastShooter > 3600 + Math.random() * 3500) {
+        spawnShooter();
+        lastShooter = now;
+      }
+
+      for (let i = shooters.length - 1; i >= 0; i--) {
+        const sh = shooters[i];
+        const grad = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 8, sh.y - sh.vy * 8);
+        grad.addColorStop(0, `rgba(219, 234, 254, ${sh.life.toFixed(2)})`);
+        grad.addColorStop(1, 'rgba(44, 103, 237, 0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(sh.x, sh.y);
+        ctx.lineTo(sh.x - sh.vx * 8, sh.y - sh.vy * 8);
+        ctx.stroke();
+
+        sh.x += sh.vx;
+        sh.y += sh.vy;
+        sh.life -= 0.018;
+        if (sh.life <= 0 || sh.x < -120 || sh.y > height + 120) {
+          shooters.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
 })();
