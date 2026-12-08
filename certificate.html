@@ -192,15 +192,15 @@
 
       <!-- SUSUNAN NAVBAR: Home, About, Projects, Certificate, Contact -->
       <nav class="nav-links" aria-label="Navigasi Utama">
-        <a href="index.html" class="nav-item">Home</a>
-        <a href="about.html" class="nav-item">About</a>
+        <a href="index.html#home" class="nav-item">Home</a>
+        <a href="index.html#about" class="nav-item">About</a>
         <a href="projects.html" class="nav-item">Projects</a>
         <a href="certificate.html" class="nav-item active">Certificate</a>
-        <a href="contact.html" class="nav-item">Contact</a>
+        <a href="index.html#contact" class="nav-item">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="contact.html" class="btn btn-primary btn-sm">Hubungi Saya →</a>
+        <a href="index.html#contact" class="btn btn-primary btn-sm">Hubungi Saya →</a>
 
         <button id="menu-toggle" class="mobile-toggle" aria-label="Buka Menu Mobile" aria-expanded="false">
           &#9776;
@@ -211,11 +211,11 @@
 
   <!-- MOBILE NAVIGATION DRAWER -->
   <div id="mobile-drawer" class="mobile-drawer">
-    <a href="index.html" class="mobile-nav-link">
+    <a href="index.html#home" class="mobile-nav-link">
       <span>Home</span>
       <span class="font-mono" style="font-size:11px;">01</span>
     </a>
-    <a href="about.html" class="mobile-nav-link">
+    <a href="index.html#about" class="mobile-nav-link">
       <span>About</span>
       <span class="font-mono" style="font-size:11px;">02</span>
     </a>
@@ -227,39 +227,332 @@
       <span>Certificate</span>
       <span class="font-mono" style="font-size:11px;">04</span>
     </a>
-    <a href="contact.html" class="mobile-nav-link">
+    <a href="index.html#contact" class="mobile-nav-link">
       <span>Contact</span>
       <span class="font-mono" style="font-size:11px;">05</span>
     </a>
   </div>
 
-    <main>
-    <!-- CERTIFICATES NOT FOUND / UNDER REVISION -->
-    <section class="section" style="min-height: 65vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--space-20) 0;">
+  <main>
+    <!-- DIRECTORY HEADER -->
+    <section class="section" style="padding-bottom: var(--space-8);">
       <div class="container">
-        <div class="reveal" style="max-width: 600px; margin: 0 auto; background: #111318; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-2xl); padding: clamp(32px, 5vw, 56px);">
-          <div class="section-kicker" style="margin-bottom: var(--space-4);">STATUS — 404 NOT FOUND</div>
-          <h1 class="section-title" style="font-size: clamp(3.5rem, 8vw, 5.5rem); line-height: 1; margin-bottom: var(--space-4); letter-spacing: -0.04em;">
-            404<span class="brand-dot">.</span>
+        <div class="reveal">
+          <span class="section-kicker">03 — ARSIP SERTIFIKASI</span>
+          <h1 class="section-title" style="font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: var(--space-2);">
+            Certificates &amp; Credentials<span class="brand-dot">.</span>
           </h1>
-          <h2 style="font-size: var(--text-xl); font-weight: 700; color: var(--text-primary); margin-bottom: var(--space-3);">
-            Arsip Sertifikasi Dinonaktifkan Sementara
-          </h2>
-          <p style="color: var(--text-muted); font-size: var(--text-sm); line-height: 1.7; margin-bottom: var(--space-8);">
-            Halaman ini untuk sementara tidak tersedia karena sedang dalam proses pembaruan, kurasi, dan penataan ulang dokumen kredensial resmi.
+          <p class="section-subtitle">
+            Koleksi lengkap 8 sertifikat resmi yang diperoleh dari Dicoding Academy &amp; IBM SkillsBuild dalam bidang Front-End Web, JavaScript ES6+, dan Artificial Intelligence.
           </p>
-          <div style="display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap;">
-            <a href="index.html" class="btn btn-primary hover-lift">
-              <span>← Kembali ke Beranda</span>
-            </a>
-            <a href="projects.html" class="btn btn-secondary hover-lift">
-              <span>Jelajahi Proyek</span>
-            </a>
+        </div>
+
+        <!-- SEARCH & FILTER TOOLBAR -->
+        <div class="projects-filter-bar reveal reveal-delay-1" style="margin-top: var(--space-8);">
+          <div class="search-input-wrapper">
+            <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="cert-search" class="search-input" placeholder="Cari sertifikat (contoh: Dicoding, JavaScript, IBM, AI)..." autocomplete="off">
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-3);">
+            <div class="filter-pills" role="tablist">
+              <button type="button" class="filter-btn active" data-cert-cat="all">Semua (8)</button>
+              <button type="button" class="filter-btn" data-cert-cat="dicoding">Dicoding Academy (5)</button>
+              <button type="button" class="filter-btn" data-cert-cat="ibm">IBM SkillsBuild (3)</button>
+            </div>
+            <span id="cert-count" class="filter-count-indicator">Menampilkan 8 dari 8 sertifikat</span>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- CERTIFICATES GRID -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-2" id="certificates-grid" style="gap: var(--space-6);">
+
+          <!-- 1. Dicoding Front-End Web -->
+          <article class="card tilt-card spotlight-card cert-item reveal" data-cat="dicoding" data-title="Belajar Membuat Front-End Web untuk Pemula Dicoding Academy DOM Web Storage">
+            <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:var(--space-4);">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(16,185,129,0.12); color:var(--accent-primary); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              </div>
+              <div style="flex-grow:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span class="badge badge-emerald">Dicoding Academy</span>
+                  <span class="font-mono text-dim" style="font-size:11px;">Front-End Web</span>
+                </div>
+                <h2 style="font-size:var(--text-lg); font-weight:700; color:var(--text-primary);">Belajar Membuat Front-End Web untuk Pemula</h2>
+              </div>
+            </div>
+            <p style="font-size:var(--text-sm); color:var(--text-muted); line-height:1.65; margin-bottom:var(--space-4);">
+              Implementasi manipulasi DOM, event handling JavaScript interaktif, dan persistensi data lokal menggunakan Browser Web Storage.
+            </p>
+            <div class="project-tags" style="margin-bottom:var(--space-4);">
+              <span class="badge">DOM Manipulation</span>
+              <span class="badge">Web Storage</span>
+              <span class="badge">JavaScript</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-link cert-preview-btn" data-pdf="assets/certificates/SERTIFIKAT%20MEMBUAT%20FRONT%20END%20WEB.pdf" data-title="Belajar Membuat Front-End Web untuk Pemula" style="color:var(--accent-primary); cursor:pointer; background:none; border:none; padding:0;">
+                Pratinjau PDF →
+              </button>
+              <a href="assets/certificates/SERTIFIKAT%20MEMBUAT%20FRONT%20END%20WEB.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+                Buka Tab Baru ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Dicoding JavaScript -->
+          <article class="card tilt-card spotlight-card cert-item reveal reveal-delay-1" data-cat="dicoding" data-title="Belajar Dasar Pemrograman JavaScript Dicoding Academy ES6 OOP Async">
+            <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:var(--space-4);">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(56,189,248,0.12); color:#38bdf8; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              </div>
+              <div style="flex-grow:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span class="badge badge-cyan">Dicoding Academy</span>
+                  <span class="font-mono text-dim" style="font-size:11px;">JavaScript ES6+</span>
+                </div>
+                <h2 style="font-size:var(--text-lg); font-weight:700; color:var(--text-primary);">Belajar Dasar Pemrograman JavaScript</h2>
+              </div>
+            </div>
+            <p style="font-size:var(--text-sm); color:var(--text-muted); line-height:1.65; margin-bottom:var(--space-4);">
+              Penguasaan struktur data modern, OOP, functional programming, asynchronous promise/async-await, dan modularisasi JavaScript.
+            </p>
+            <div class="project-tags" style="margin-bottom:var(--space-4);">
+              <span class="badge">ES6+</span>
+              <span class="badge">Async/Await</span>
+              <span class="badge">OOP</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-link cert-preview-btn" data-pdf="assets/certificates/SERTIFIKAT%20DASAR%20PEMROGRAMAN%20JAVASCRIPT.pdf" data-title="Belajar Dasar Pemrograman JavaScript" style="color:var(--accent-primary); cursor:pointer; background:none; border:none; padding:0;">
+                Pratinjau PDF →
+              </button>
+              <a href="assets/certificates/SERTIFIKAT%20DASAR%20PEMROGRAMAN%20JAVASCRIPT.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+                Buka Tab Baru ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Dicoding Dasar Pemrograman Web -->
+          <article class="card tilt-card spotlight-card cert-item reveal" data-cat="dicoding" data-title="Belajar Dasar Pemrograman Web Dicoding Academy HTML5 CSS3 Flexbox Responsive">
+            <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:var(--space-4);">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(16,185,129,0.12); color:var(--accent-primary); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              </div>
+              <div style="flex-grow:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span class="badge badge-emerald">Dicoding Academy</span>
+                  <span class="font-mono text-dim" style="font-size:11px;">Web Foundation</span>
+                </div>
+                <h2 style="font-size:var(--text-lg); font-weight:700; color:var(--text-primary);">Belajar Dasar Pemrograman Web</h2>
+              </div>
+            </div>
+            <p style="font-size:var(--text-sm); color:var(--text-muted); line-height:1.65; margin-bottom:var(--space-4);">
+              Pembuatan struktur halaman web berbasis HTML5 semantik, tata letak CSS3 Flexbox, dan desain responsif lintas perangkat.
+            </p>
+            <div class="project-tags" style="margin-bottom:var(--space-4);">
+              <span class="badge">HTML5 Semantik</span>
+              <span class="badge">CSS3 Flexbox</span>
+              <span class="badge">Responsive</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-link cert-preview-btn" data-pdf="assets/certificates/SERTIFIKAT%20DASAR%20PEMROGRAMAN%20WEB%20DICODING.pdf" data-title="Belajar Dasar Pemrograman Web" style="color:var(--accent-primary); cursor:pointer; background:none; border:none; padding:0;">
+                Pratinjau PDF →
+              </button>
+              <a href="assets/certificates/SERTIFIKAT%20DASAR%20PEMROGRAMAN%20WEB%20DICODING.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+                Buka Tab Baru ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Dicoding Belajar Dasar AI -->
+          <article class="card tilt-card spotlight-card cert-item reveal reveal-delay-1" data-cat="dicoding" data-title="Belajar Dasar AI Artificial Intelligence Dicoding Academy Machine Learning">
+            <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:var(--space-4);">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(139,92,246,0.12); color:#a78bfa; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              </div>
+              <div style="flex-grow:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span class="badge badge-indigo">Dicoding Academy</span>
+                  <span class="font-mono text-dim" style="font-size:11px;">Artificial Intelligence</span>
+                </div>
+                <h2 style="font-size:var(--text-lg); font-weight:700; color:var(--text-primary);">Belajar Dasar Artificial Intelligence (AI)</h2>
+              </div>
+            </div>
+            <p style="font-size:var(--text-sm); color:var(--text-muted); line-height:1.65; margin-bottom:var(--space-4);">
+              Konsep fundamental AI, Machine Learning, Deep Learning, pengolahan data, serta penerapannya dalam ekosistem perangkat lunak modern.
+            </p>
+            <div class="project-tags" style="margin-bottom:var(--space-4);">
+              <span class="badge">AI Fundamentals</span>
+              <span class="badge">Machine Learning</span>
+              <span class="badge">Data Ethics</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-link cert-preview-btn" data-pdf="assets/certificates/SERTIFIKAT%20BELAJAR%20DASAR%20AI.pdf" data-title="Belajar Dasar Artificial Intelligence (AI)" style="color:var(--accent-primary); cursor:pointer; background:none; border:none; padding:0;">
+                Pratinjau PDF →
+              </button>
+              <a href="assets/certificates/SERTIFIKAT%20BELAJAR%20DASAR%20AI.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+                Buka Tab Baru ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. IBM SkillsBuild Generative AI -->
+          <article class="card tilt-card spotlight-card cert-item reveal" data-cat="ibm" data-title="Generative AI IBM SkillsBuild Completion Certificate Prompt Engineering LLM">
+            <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:var(--space-4);">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(56,189,248,0.12); color:#38bdf8; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              </div>
+              <div style="flex-grow:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span class="badge badge-cyan">IBM SkillsBuild</span>
+                  <span class="font-mono text-dim" style="font-size:11px;">Generative AI</span>
+                </div>
+                <h2 style="font-size:var(--text-lg); font-weight:700; color:var(--text-primary);">Generative AI in Action — Completion Certificate</h2>
+              </div>
+            </div>
+            <p style="font-size:var(--text-sm); color:var(--text-muted); line-height:1.65; margin-bottom:var(--space-4);">
+              Pemahaman arsitektur Large Language Models (LLM), teknik prompt engineering efektif, serta praktik etika Generative AI.
+            </p>
+            <div class="project-tags" style="margin-bottom:var(--space-4);">
+              <span class="badge">Generative AI</span>
+              <span class="badge">LLM</span>
+              <span class="badge">Prompt Engineering</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-link cert-preview-btn" data-pdf="assets/certificates/Completion%20Certificate%20_%20SkillsBuild_Generative%20AI.pdf" data-title="Generative AI in Action — IBM SkillsBuild" style="color:var(--accent-primary); cursor:pointer; background:none; border:none; padding:0;">
+                Pratinjau PDF →
+              </button>
+              <a href="assets/certificates/Completion%20Certificate%20_%20SkillsBuild_Generative%20AI.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+                Buka Tab Baru ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. IBM SkillsBuild Artificial Intelligence -->
+          <article class="card tilt-card spotlight-card cert-item reveal reveal-delay-1" data-cat="ibm" data-title="Artificial Intelligence IBM SkillsBuild Completion Certificate">
+            <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:var(--space-4);">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(139,92,246,0.12); color:#a78bfa; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              </div>
+              <div style="flex-grow:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span class="badge badge-indigo">IBM SkillsBuild</span>
+                  <span class="font-mono text-dim" style="font-size:11px;">AI Fundamentals</span>
+                </div>
+                <h2 style="font-size:var(--text-lg); font-weight:700; color:var(--text-primary);">Artificial Intelligence Fundamentals — IBM SkillsBuild</h2>
+              </div>
+            </div>
+            <p style="font-size:var(--text-sm); color:var(--text-muted); line-height:1.65; margin-bottom:var(--space-4);">
+              Pengenalan Natural Language Processing (NLP), Computer Vision, dan pemodelan AI berbasis cloud IBM Watson.
+            </p>
+            <div class="project-tags" style="margin-bottom:var(--space-4);">
+              <span class="badge">AI Concepts</span>
+              <span class="badge">NLP</span>
+              <span class="badge">Computer Vision</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-link cert-preview-btn" data-pdf="assets/certificates/Completion%20Certificate%20_%20SkillsBuild_Artificial%20Intelligence.pdf" data-title="Artificial Intelligence Fundamentals — IBM SkillsBuild" style="color:var(--accent-primary); cursor:pointer; background:none; border:none; padding:0;">
+                Pratinjau PDF →
+              </button>
+              <a href="assets/certificates/Completion%20Certificate%20_%20SkillsBuild_Artificial%20Intelligence.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+                Buka Tab Baru ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 7. IBM SkillsBuild General -->
+          <article class="card tilt-card spotlight-card cert-item reveal" data-cat="ibm" data-title="Completion Certificate IBM SkillsBuild Professional Tech">
+            <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:var(--space-4);">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(16,185,129,0.12); color:var(--accent-primary); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              </div>
+              <div style="flex-grow:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span class="badge badge-emerald">IBM SkillsBuild</span>
+                  <span class="font-mono text-dim" style="font-size:11px;">Professional Tech</span>
+                </div>
+                <h2 style="font-size:var(--text-lg); font-weight:700; color:var(--text-primary);">Completion Certificate — IBM SkillsBuild</h2>
+              </div>
+            </div>
+            <p style="font-size:var(--text-sm); color:var(--text-muted); line-height:1.65; margin-bottom:var(--space-4);">
+              Sertifikat penyelesaian kompetensi teknologi industri dan kesiapan karir profesional di ekosistem digital global.
+            </p>
+            <div class="project-tags" style="margin-bottom:var(--space-4);">
+              <span class="badge">Industry Readiness</span>
+              <span class="badge">Tech Skills</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-link cert-preview-btn" data-pdf="assets/certificates/Completion%20Certificate%20_%20SkillsBuild.pdf" data-title="Completion Certificate — IBM SkillsBuild" style="color:var(--accent-primary); cursor:pointer; background:none; border:none; padding:0;">
+                Pratinjau PDF →
+              </button>
+              <a href="assets/certificates/Completion%20Certificate%20_%20SkillsBuild.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+                Buka Tab Baru ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 8. Dicoding Financial Literacy -->
+          <article class="card tilt-card spotlight-card cert-item reveal reveal-delay-1" data-cat="dicoding" data-title="Financial Literacy Dicoding Academy">
+            <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:var(--space-4);">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(250,204,21,0.12); color:#facc15; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              </div>
+              <div style="flex-grow:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span class="badge">Dicoding Academy</span>
+                  <span class="font-mono text-dim" style="font-size:11px;">Soft Skills</span>
+                </div>
+                <h2 style="font-size:var(--text-lg); font-weight:700; color:var(--text-primary);">Financial Literacy 101 — Dicoding Academy</h2>
+              </div>
+            </div>
+            <p style="font-size:var(--text-sm); color:var(--text-muted); line-height:1.65; margin-bottom:var(--space-4);">
+              Pemahaman pengelolaan keuangan personal dan manajemen anggaran proyek untuk pengembang perangkat lunak profesional.
+            </p>
+            <div class="project-tags" style="margin-bottom:var(--space-4);">
+              <span class="badge">Financial Literacy</span>
+              <span class="badge">Project Planning</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-link cert-preview-btn" data-pdf="assets/certificates/SERTIFIKAT%20FINANCIAL%20LITERACY.pdf" data-title="Financial Literacy 101 — Dicoding Academy" style="color:var(--accent-primary); cursor:pointer; background:none; border:none; padding:0;">
+                Pratinjau PDF →
+              </button>
+              <a href="assets/certificates/SERTIFIKAT%20FINANCIAL%20LITERACY.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+                Buka Tab Baru ↗
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="certs-empty" class="empty-state" style="display: none;">
+          <h3 style="margin-bottom: 8px; color: var(--text-primary);">Sertifikat tidak ditemukan</h3>
+          <p style="font-size: var(--text-sm); color: var(--text-muted); margin-bottom: var(--space-4);">Coba gunakan kata kunci lain atau tampilkan semua kategori.</p>
+          <button type="button" id="reset-cert-btn" class="btn btn-secondary btn-sm">Tampilkan Semua Sertifikat</button>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- PDF PREVIEW MODAL -->
+  <div id="cert-pdf-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-dialog" style="max-width: 860px; padding: var(--space-5);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:var(--space-4);">
+        <h3 id="cert-modal-title" style="font-size:var(--text-base); font-weight:700; color:var(--text-primary);">Pratinjau Sertifikat</h3>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a id="cert-modal-download" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka / Unduh PDF ↗</a>
+          <button type="button" id="cert-modal-close" class="btn btn-secondary btn-sm">&times; Tutup</button>
+        </div>
+      </div>
+      <iframe id="cert-pdf-frame" src="" title="Pratinjau PDF Sertifikat" style="width:100%; height:65vh; border:1px solid var(--border-subtle); border-radius:var(--radius-md); background:#08090c;"></iframe>
+    </div>
+  </div>
 
   <!-- LIGHTBOX MODAL UNTUK PREVIEW GAMBAR BESAR -->
   <div id="lightbox-modal" class="lightbox-modal" onclick="closeLightbox(event)">
@@ -297,11 +590,11 @@
         <div>
           <p class="footer-col-title">Tautan Cepat</p>
           <div class="footer-nav-list">
-            <a href="index.html" class="footer-nav-link">Home</a>
-            <a href="about.html" class="footer-nav-link">About</a>
+            <a href="index.html#home" class="footer-nav-link">Home</a>
+            <a href="index.html#about" class="footer-nav-link">About</a>
             <a href="projects.html" class="footer-nav-link">Projects</a>
             <a href="certificate.html" class="footer-nav-link">Certificate</a>
-            <a href="contact.html" class="footer-nav-link">Contact</a>
+            <a href="index.html#contact" class="footer-nav-link">Contact</a>
           </div>
         </div>
 
@@ -383,30 +676,85 @@
   <script src="js/animations.js"></script>
   <script src="js/motion.js"></script>
   <script>
-    // Lightbox Modal Logic
-    function openLightbox(imgSrc, caption) {
-      const modal = document.getElementById('lightbox-modal');
-      const img = document.getElementById('lightbox-img');
-      const cap = document.getElementById('lightbox-caption');
+    document.addEventListener('DOMContentLoaded', function () {
+      const searchInput = document.getElementById('cert-search');
+      const filterBtns = document.querySelectorAll('[data-cert-cat]');
+      const items = document.querySelectorAll('.cert-item');
+      const countEl = document.getElementById('cert-count');
+      const emptyEl = document.getElementById('certs-empty');
+      const resetBtn = document.getElementById('reset-cert-btn');
 
-      // Periksa apakah gambar ada sebelum membuka
-      const testImg = new Image();
-      testImg.onload = function() {
-        img.src = imgSrc;
-        cap.textContent = caption;
-        modal.classList.add('open');
-      };
-      testImg.onerror = function() {
-        window.showToast('Silakan letakkan file ' + imgSrc + ' terlebih dahulu.');
-      };
-      testImg.src = imgSrc;
-    }
+      let activeCat = 'all';
+      let query = '';
 
-    function closeLightbox(e) {
-      if (!e || e.target.id === 'lightbox-modal' || e.target.classList.contains('lightbox-close')) {
-        document.getElementById('lightbox-modal').classList.remove('open');
+      function applyFilter() {
+        let visible = 0;
+        items.forEach(item => {
+          const catMatch = activeCat === 'all' || item.dataset.cat === activeCat;
+          const textMatch = !query || (item.dataset.title || '').toLowerCase().includes(query);
+          if (catMatch && textMatch) {
+            item.style.display = '';
+            item.classList.add('active');
+            visible++;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+        if (countEl) countEl.textContent = `Menampilkan ${visible} dari ${items.length} sertifikat`;
+        if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
       }
-    }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          activeCat = this.dataset.certCat;
+          applyFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          query = this.value.toLowerCase().trim();
+          applyFilter();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          activeCat = 'all';
+          query = '';
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(b => b.classList.toggle('active', b.dataset.certCat === 'all'));
+          applyFilter();
+        });
+      }
+
+      // PDF Preview Modal
+      const modal = document.getElementById('cert-pdf-modal');
+      const frame = document.getElementById('cert-pdf-frame');
+      const titleEl = document.getElementById('cert-modal-title');
+      const dlEl = document.getElementById('cert-modal-download');
+      const closeBtn = document.getElementById('cert-modal-close');
+
+      document.querySelectorAll('.cert-preview-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          if (frame) frame.src = this.dataset.pdf;
+          if (titleEl) titleEl.textContent = this.dataset.title || 'Pratinjau Sertifikat';
+          if (dlEl) dlEl.href = this.dataset.pdf;
+          if (modal) modal.classList.add('open');
+        });
+      });
+
+      function closeModal() {
+        if (modal) modal.classList.remove('open');
+        if (frame) frame.src = '';
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal(); });
+    });
   </script>
 </body>
 </html>
