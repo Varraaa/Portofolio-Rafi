@@ -188,9 +188,9 @@
   const commandData = [
     { label: 'Beranda (Home)', category: 'Navigasi', url: 'index.html#home', icon: pIcon.home },
     { label: 'Tentang Saya & Tech Stack (About)', category: 'Navigasi', url: 'index.html#about', icon: pIcon.about },
-    { label: 'Proyek Pilihan (Landing)', category: 'Navigasi', url: 'index.html#projects', icon: pIcon.projects },
+    { label: 'Proyek Pilihan (Landing)', category: 'Navigasi', url: 'index.html#portfolio', icon: pIcon.projects },
     { label: 'Semua Proyek Lengkap (6 Proyek)', category: 'Halaman Lengkap', url: 'projects.html', icon: pIcon.projects },
-    { label: 'Sertifikat Pilihan (Landing)', category: 'Navigasi', url: 'index.html#certificates', icon: pIcon.certificate },
+    { label: 'Sertifikat Pilihan (Landing)', category: 'Navigasi', url: 'index.html#portfolio', icon: pIcon.certificate },
     { label: 'Semua Sertifikat Lengkap (8 Sertifikat)', category: 'Halaman Lengkap', url: 'certificate.html', icon: pIcon.certificate },
     { label: 'Hubungi Saya (Contact)', category: 'Navigasi', url: 'index.html#contact', icon: pIcon.contact },
     { label: 'Dicoding x DBS Foundation Certificate', category: 'Sertifikat', url: 'certificate.html', icon: pIcon.certificate },
