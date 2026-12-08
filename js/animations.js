@@ -348,4 +348,54 @@
     }, 600);
   });
 
+
+  // --- 6. Hero Role Typing & Portfolio Tab Switcher (alfari.my.id style) ---
+  const heroRoleEl = document.getElementById('hero-typing-role-text');
+  if (heroRoleEl) {
+    const roles = ['Full-Stack & Web Developer', 'Laravel & PHP Specialist', 'Modern UI/UX Engineer'];
+    let rIdx = 0, cIdx = 0, deleting = false;
+    function stepRole() {
+      const word = roles[rIdx];
+      if (!deleting) {
+        cIdx++;
+        heroRoleEl.textContent = word.slice(0, cIdx);
+        if (cIdx === word.length) {
+          deleting = true;
+          setTimeout(stepRole, 1800);
+          return;
+        }
+        setTimeout(stepRole, 55);
+      } else {
+        cIdx--;
+        heroRoleEl.textContent = word.slice(0, cIdx);
+        if (cIdx === 0) {
+          deleting = false;
+          rIdx = (rIdx + 1) % roles.length;
+          setTimeout(stepRole, 350);
+          return;
+        }
+        setTimeout(stepRole, 30);
+      }
+    }
+    onReady(() => setTimeout(stepRole, 250));
+  }
+
+  const portfolioTabBtns = document.querySelectorAll('[data-portfolio-tab]');
+  const portfolioPanels = document.querySelectorAll('[data-portfolio-panel]');
+  if (portfolioTabBtns.length && portfolioPanels.length) {
+    portfolioTabBtns.forEach(btn => {
+      btn.addEventListener('click', function () {
+        const target = this.dataset.portfolioTab;
+        portfolioTabBtns.forEach(b => b.classList.toggle('active', b === this));
+        portfolioPanels.forEach(p => {
+          const match = p.dataset.portfolioPanel === target;
+          p.style.display = match ? 'block' : 'none';
+          if (match) {
+            p.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+          }
+        });
+      });
+    });
+  }
+
 })();
