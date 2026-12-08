@@ -1,4 +1,4 @@
-# 🌐 Personal Portfolio — Muhammad Rafi Hibatulloh (v3.8 Zero-Slop Modern Release)
+# 🌐 Personal Portfolio — Muhammad Rafi Hibatulloh (v3.9 Landing Page Architecture)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Varraaa/Portofolio-Rafi/main/assets/jas.jpeg" alt="Muhammad Rafi Hibatulloh" width="120" style="border-radius: 50%;" />
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Varraaa/Portofolio-Rafi"><img src="https://img.shields.io/badge/Release-v3.8_Modern-10b981?style=for-the-badge&logo=git&logoColor=white" alt="Status"></a>
+  <a href="https://github.com/Varraaa/Portofolio-Rafi"><img src="https://img.shields.io/badge/Release-v3.9_Modern-10b981?style=for-the-badge&logo=git&logoColor=white" alt="Status"></a>
   <a href="https://github.com/Varraaa"><img src="https://img.shields.io/badge/GitHub-Varraaa-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
   <a href="https://wa.me/6281297577567"><img src="https://img.shields.io/badge/WhatsApp-Contact_Me-25D366?style=for-the-badge&logo=whatsapp" alt="WhatsApp"></a>
 </p>
@@ -25,7 +25,15 @@ Website ini dibangun menggunakan prinsip **Vanilla Web Architecture** murni (HTM
 
 ---
 
-## ✨ Fitur & Keunggulan Desain v3.8 (Zero-Slop Modern Release)
+## ✨ Fitur & Keunggulan Desain v3.9 (Landing Page Architecture)
+
+- 🧭 **Unified Landing Page + Dedicated Full Directories**: Seluruh bagian utama (`#home`, `#about`, `#projects`, `#certificates`, `#contact`) terintegrasi dalam satu halaman landing page yang mulus, dengan tombol *"Lihat Semua"* yang mengarah langsung ke direktori lengkap [`projects.html`](projects.html) (6 proyek) dan [`certificate.html`](certificate.html) (8 sertifikat PDF).
+- 🪟 **Floating Glass Pill Navbar & Scrollspy**: Bilah navigasi mengambang (*floating glass pill*) dengan sorotan aktif otomatis (*scrollspy*) saat pengguna menggulir setiap section di halaman utama.
+- 🎨 **Layered Ambient Mesh, Dot-Matrix & Architectural Grid Background**: Perpaduan gradasi radial lembut zamrud & biru langit dengan tekstur *dot-matrix* serta kisi arsitektural `56px` yang memberikan kedalaman visual modern.
+- 📜 **Full Interactive Certificate Directory (8 Sertifikat PDF)**: Pemulihan halaman [`certificate.html`](certificate.html) dengan 8 sertifikat resmi Dicoding Academy & IBM SkillsBuild, lengkap dengan filter kategori, pencarian real-time, dan modal pratinjau PDF interaktif.
+- 🔀 **Clean Section Redirects**: Halaman `about.html` dan `contact.html` otomatis mengalihkan pengunjung ke section `#about` dan `#contact` pada landing page utama.
+
+### 📦 Riwayat Fitur v3.8
 
 - ⏳ **Modern Minimalist Loading Screen**: Layar transisi pembuka modern berdurasi ~3.4 detik saat pertama kali mengakses website atau melakukan refresh halaman, dilengkapi dengan animasi persentase angka real-time, progress line aksen zamrud presisi, dan transisi curtain lift yang elegan ke halaman utama.
 - 📜 **Single Top Reading Progress Bar**: Penghapusan scroll progress ganda di bawah navbar; kini sistem navigasi hanya menggunakan satu garis progres pembacaan ramping di bagian paling atas viewport dengan akselerasi GPU `scaleX()` 60fps.
