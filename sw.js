@@ -1,23 +1,21 @@
 /**
- * SERVICE WORKER - CACHING & OFFLINE CAPABILITY
- * M Rafi Hibatulloh Portfolio
+ * SERVICE WORKER - NETWORK-FIRST CACHING & OFFLINE FALLBACK
+ * M Rafi Hibatulloh Portfolio (v4.0)
  */
 
-const CACHE_NAME = 'rafi-portfolio-v1';
+const CACHE_NAME = 'rafi-portfolio-v4.0';
 const ASSETS_TO_CACHE = [
   './',
   'index.html',
-  'about.html',
   'projects.html',
   'certificate.html',
-  'contact.html',
   'css/style.css',
   'css/variables.css',
   'css/animations.css',
   'js/main.js',
   'js/animations.js',
-  'js/projects.js',
   'js/motion.js',
+  'js/projects.js',
   'manifest.json',
   'assets/jas.jpeg'
 ];
@@ -42,17 +40,20 @@ self.addEventListener('activate', event => {
   );
 });
 
+// Network-First: always fetch fresh deployment when online, fall back to cache offline
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request).then(cachedResponse => {
-      if (cachedResponse) {
-        return cachedResponse;
+    fetch(event.request).then(networkResponse => {
+      if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+        const copy = networkResponse.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
       }
-      return fetch(event.request).then(networkResponse => {
-        return networkResponse;
-      }).catch(() => {
+      return networkResponse;
+    }).catch(() => {
+      return caches.match(event.request).then(cached => {
+        if (cached) return cached;
         if (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html')) {
           return caches.match('index.html');
         }
@@ -60,4 +61,3 @@ self.addEventListener('fetch', event => {
     })
   );
 });
-
