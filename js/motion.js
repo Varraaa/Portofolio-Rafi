@@ -107,7 +107,7 @@
   const homeHero = document.querySelector('.hero');
   if (homeHero) {
     register(homeHero.querySelector(':scope > .reveal:first-child'), 0.08, { fade: true });
-    register(homeHero.querySelector('.terminal-window'), -0.06);
+    register(homeHero.querySelector('.hero-portrait-frame'), -0.06);
   } else if (firstSection) {
     const head = firstSection.querySelector('.container');
     register(head, 0.12, { fade: true });
