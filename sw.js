@@ -1,9 +1,9 @@
 /**
  * SERVICE WORKER - NETWORK-FIRST CACHING & OFFLINE FALLBACK
- * M Rafi Hibatulloh Portfolio (v4.9)
+ * M Rafi Hibatulloh Portfolio (v5.0)
  */
 
-const CACHE_NAME = 'rafi-portfolio-v4.9';
+const CACHE_NAME = 'rafi-portfolio-v5.0';
 const ASSETS_TO_CACHE = [
   './',
   'index.html',
@@ -15,6 +15,7 @@ const ASSETS_TO_CACHE = [
   'js/main.js',
   'js/animations.js',
   'js/motion.js',
+  'js/cert-thumbs.js',
   'js/projects.js',
   'manifest.json',
   'assets/jas.jpeg'
