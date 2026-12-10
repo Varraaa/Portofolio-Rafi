@@ -2945,10 +2945,7 @@ code, pre, .font-mono {
    ALFARI.MY.ID INSPIRED LANDING ARCHITECTURE
    ========================================================================== */
 .hero-gradient-text {
-  background: linear-gradient(135deg, #2c67ed 0%, #38bdf8 55%, #818cf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #93c5fd;
 }
 
 .alfari-hero-title {
@@ -2965,7 +2962,7 @@ code, pre, .font-mono {
   font-family: var(--font-mono);
   font-size: clamp(1rem, 2vw, 1.25rem);
   font-weight: 600;
-  color: #3c84f6;
+  color: #cbd5e1;
   min-height: 1.8em;
   margin-bottom: var(--space-4);
   display: flex;
