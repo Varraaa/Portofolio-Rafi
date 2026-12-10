@@ -349,148 +349,171 @@
     <!-- 3. PORTFOLIO SECTION (#portfolio) -->
     <section class="section" id="portfolio" style="padding-top: var(--space-16); padding-bottom: var(--space-16);">
       <div class="container">
-        <h2 class="alfari-display-title reveal">Portfolio</h2>
-        <p class="section-subtitle reveal" style="text-align:center; margin: 0 auto var(--space-6);">
-          Eksplorasi proyek aplikasi web, sertifikasi terverifikasi, dan ekosistem teknologi yang saya gunakan.
-        </p>
+        <h2 class="alfari-display-title reveal" style="margin-bottom: var(--space-6);">Portfolio</h2>
 
-        <!-- Centered Pill Tab Switcher -->
+        <!-- Rounded-Rectangle Tab Switcher -->
         <div style="display:flex; justify-content:center;" class="reveal">
           <div class="alfari-tab-bar" role="tablist">
-            <button type="button" class="alfari-tab-btn active" data-portfolio-tab="projects">&lt;/&gt; Projects</button>
-            <button type="button" class="alfari-tab-btn" data-portfolio-tab="certificates">Certificates</button>
-            <button type="button" class="alfari-tab-btn" data-portfolio-tab="techstack">Tech Stack</button>
+            <button type="button" class="alfari-tab-btn active" data-portfolio-tab="projects">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>Projects</span>
+            </button>
+            <button type="button" class="alfari-tab-btn" data-portfolio-tab="certificates">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+              <span>Certificates</span>
+            </button>
+            <button type="button" class="alfari-tab-btn" data-portfolio-tab="techstack">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+                <line x1="20" y1="9" x2="23" y2="9"></line>
+                <line x1="20" y1="14" x2="23" y2="14"></line>
+                <line x1="1" y1="9" x2="4" y2="9"></line>
+                <line x1="1" y1="14" x2="4" y2="14"></line>
+              </svg>
+              <span>Tech Stack</span>
+            </button>
           </div>
         </div>
 
-        <!-- TAB PANEL 1: PROJECTS (3 Featured + Direct Link to Full Page) -->
+        <!-- TAB PANEL 1: PROJECTS -->
         <div data-portfolio-panel="projects">
           <div class="grid-3">
             <!-- Project 1 -->
-            <article class="card card-flush project-card tilt-card spotlight-card reveal">
-              <div class="project-thumb">
+            <article class="alfari-portfolio-card reveal">
+              <div class="alfari-portfolio-thumb">
                 <img src="assets/project/Tefa.jpeg" alt="Sistem Informasi TEFA Sekolah" loading="lazy">
               </div>
-              <div class="project-body">
-                <div class="project-meta">
-                  <span class="badge badge-indigo">Sistem Sekolah</span>
-                  <span class="font-mono text-dim" style="font-size:11px;">2026</span>
-                </div>
-                <h3 class="project-title">Sistem Informasi TEFA Sekolah</h3>
-                <p class="project-desc">
-                  Platform Teaching Factory (TEFA) berbasis web untuk mengelola alur kerja jurusan, katalog produk, dan pesanan jasa.
+              <div class="alfari-portfolio-body">
+                <h3 class="alfari-portfolio-title">Sistem Informasi TEFA</h3>
+                <p class="alfari-portfolio-desc">
+                  Platform Teaching Factory (TEFA) berbasis web untuk mengelola alur kerja jurusan, katalog produk, dan pesanan jasa secara terpusat.
                 </p>
-                <div class="project-tags">
-                  <span class="badge">Laravel</span>
-                  <span class="badge">PHP</span>
-                  <span class="badge">UI/UX</span>
-                </div>
-                <div class="project-actions">
-                  <a href="projects.html" class="project-link" style="color:var(--accent-primary);">Details →</a>
-                  <a href="https://github.com/Varraaa" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
-                </div>
+                <a href="projects.html" class="alfari-details-btn">
+                  <span>Details</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
               </div>
             </article>
 
             <!-- Project 2 -->
-            <article class="card card-flush project-card tilt-card spotlight-card reveal reveal-delay-1">
-              <div class="project-thumb">
+            <article class="alfari-portfolio-card reveal reveal-delay-1">
+              <div class="alfari-portfolio-thumb">
                 <img src="assets/project/Clouds.jpeg" alt="Clouds Flight Booking System" loading="lazy">
               </div>
-              <div class="project-body">
-                <div class="project-meta">
-                  <span class="badge badge-cyan">Full-Stack Web</span>
-                  <span class="font-mono text-dim" style="font-size:11px;">2026</span>
-                </div>
-                <h3 class="project-title">Clouds — Flight Ticket Booking</h3>
-                <p class="project-desc">
-                  Platform reservasi tiket pesawat online dengan Filament Admin, integrasi payment gateway Midtrans, dan notifikasi email.
+              <div class="alfari-portfolio-body">
+                <h3 class="alfari-portfolio-title">Clouds Flight Booking</h3>
+                <p class="alfari-portfolio-desc">
+                  Platform reservasi tiket pesawat online berbasis Laravel 11 &amp; Filament Admin dengan integrasi pembayaran Midtrans yang efisien.
                 </p>
-                <div class="project-tags">
-                  <span class="badge">Laravel 11</span>
-                  <span class="badge">Filament</span>
-                  <span class="badge">Midtrans</span>
-                </div>
-                <div class="project-actions">
-                  <a href="projects.html" class="project-link" style="color:var(--accent-primary);">Details →</a>
-                  <a href="https://github.com/Varraaa" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
-                </div>
+                <a href="projects.html" class="alfari-details-btn">
+                  <span>Details</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
               </div>
             </article>
 
             <!-- Project 3 -->
-            <article class="card card-flush project-card tilt-card spotlight-card reveal reveal-delay-2">
-              <div class="project-thumb">
+            <article class="alfari-portfolio-card reveal reveal-delay-2">
+              <div class="alfari-portfolio-thumb">
                 <img src="assets/project/KantinAmbu.jpeg" alt="Web Kantin Ambu POS System" loading="lazy">
               </div>
-              <div class="project-body">
-                <div class="project-meta">
-                  <span class="badge badge-emerald">Ujikom / POS</span>
-                  <span class="font-mono text-dim" style="font-size:11px;">2025</span>
-                </div>
-                <h3 class="project-title">Web Kantin Ambu (POS System)</h3>
-                <p class="project-desc">
-                  Sistem Point of Sale (POS) kantin berbasis web dengan transaksi real-time, sinkronisasi stok otomatis, dan rekap kasir.
+              <div class="alfari-portfolio-body">
+                <h3 class="alfari-portfolio-title">Web Kantin Ambu POS</h3>
+                <p class="alfari-portfolio-desc">
+                  Sistem Point of Sale (POS) kantin berbasis website untuk transaksi kasir real-time, manajemen stok, dan rekap laporan otomatis.
                 </p>
-                <div class="project-tags">
-                  <span class="badge">PHP</span>
-                  <span class="badge">MySQL</span>
-                  <span class="badge">JavaScript</span>
-                </div>
-                <div class="project-actions">
-                  <a href="projects.html" class="project-link" style="color:var(--accent-primary);">Details →</a>
-                  <a href="https://github.com/Varraaa" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
-                </div>
+                <a href="projects.html" class="alfari-details-btn">
+                  <span>Details</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
               </div>
             </article>
           </div>
 
-          <div style="display:flex; justify-content:center; margin-top:var(--space-8);">
-            <a href="projects.html" class="btn btn-primary hover-lift">
+          <div style="display:flex; justify-content:center; margin-top:var(--space-10);">
+            <a href="projects.html" class="btn btn-primary hover-lift" style="border-radius:10px; padding:12px 24px;">
               Lihat Semua 6 Proyek Lengkap <span class="hover-arrow-icon">→</span>
             </a>
           </div>
         </div>
 
-        <!-- TAB PANEL 2: CERTIFICATES (3 Featured + Direct Link to Full Page) -->
+        <!-- TAB PANEL 2: CERTIFICATES -->
         <div data-portfolio-panel="certificates" style="display:none;">
           <div class="grid-3">
-            <div class="card tilt-card spotlight-card reveal" style="display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-4);">
-              <div>
-                <span class="badge badge-cyan" style="margin-bottom:10px;">Dicoding Academy</span>
-                <h3 style="font-size:var(--text-lg); font-weight:700; color:#f0f0ff; margin-bottom:8px;">Belajar Membuat Front-End Web untuk Pemula</h3>
-                <p style="font-size:var(--text-sm); color:var(--text-muted); line-height:1.6;">
+            <article class="alfari-portfolio-card reveal">
+              <div class="alfari-portfolio-body" style="padding-top:24px;">
+                <span class="badge badge-cyan" style="width:fit-content; margin-bottom:12px;">Dicoding Academy</span>
+                <h3 class="alfari-portfolio-title">Front-End Web untuk Pemula</h3>
+                <p class="alfari-portfolio-desc">
                   Manipulasi DOM, Event Handling, dan Browser Web Storage tanpa library eksternal.
                 </p>
+                <a href="assets/certificates/SERTIFIKAT%20MEMBUAT%20FRONT%20END%20WEB.pdf" target="_blank" rel="noopener noreferrer" class="alfari-details-btn">
+                  <span>Buka PDF</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
               </div>
-              <a href="assets/certificates/SERTIFIKAT%20MEMBUAT%20FRONT%20END%20WEB.pdf" target="_blank" rel="noopener noreferrer" class="project-link" style="color:var(--accent-primary);">Buka Sertifikat PDF ↗</a>
-            </div>
+            </article>
 
-            <div class="card tilt-card spotlight-card reveal" style="display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-4);">
-              <div>
-                <span class="badge badge-cyan" style="margin-bottom:10px;">Dicoding Academy</span>
-                <h3 style="font-size:var(--text-lg); font-weight:700; color:#f0f0ff; margin-bottom:8px;">Belajar Dasar Pemrograman JavaScript</h3>
-                <p style="font-size:var(--text-sm); color:var(--text-muted); line-height:1.6;">
+            <article class="alfari-portfolio-card reveal reveal-delay-1">
+              <div class="alfari-portfolio-body" style="padding-top:24px;">
+                <span class="badge badge-cyan" style="width:fit-content; margin-bottom:12px;">Dicoding Academy</span>
+                <h3 class="alfari-portfolio-title">Dasar Pemrograman JavaScript</h3>
+                <p class="alfari-portfolio-desc">
                   Struktur data modern, OOP, Functional Programming, dan Asynchronous ES6+.
                 </p>
+                <a href="assets/certificates/SERTIFIKAT%20DASAR%20PEMROGRAMAN%20JAVASCRIPT.pdf" target="_blank" rel="noopener noreferrer" class="alfari-details-btn">
+                  <span>Buka PDF</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
               </div>
-              <a href="assets/certificates/SERTIFIKAT%20DASAR%20PEMROGRAMAN%20JAVASCRIPT.pdf" target="_blank" rel="noopener noreferrer" class="project-link" style="color:var(--accent-primary);">Buka Sertifikat PDF ↗</a>
-            </div>
+            </article>
 
-            <div class="card tilt-card spotlight-card reveal" style="display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-4);">
-              <div>
-                <span class="badge badge-indigo" style="margin-bottom:10px;">IBM SkillsBuild</span>
-                <h3 style="font-size:var(--text-lg); font-weight:700; color:#f0f0ff; margin-bottom:8px;">Generative AI in Action</h3>
-                <p style="font-size:var(--text-sm); color:var(--text-muted); line-height:1.6;">
+            <article class="alfari-portfolio-card reveal reveal-delay-2">
+              <div class="alfari-portfolio-body" style="padding-top:24px;">
+                <span class="badge badge-indigo" style="width:fit-content; margin-bottom:12px;">IBM SkillsBuild</span>
+                <h3 class="alfari-portfolio-title">Generative AI in Action</h3>
+                <p class="alfari-portfolio-desc">
                   Arsitektur LLM, Prompt Engineering, dan implementasi Generative AI modern.
                 </p>
+                <a href="assets/certificates/Completion%20Certificate%20_%20SkillsBuild_Generative%20AI.pdf" target="_blank" rel="noopener noreferrer" class="alfari-details-btn">
+                  <span>Buka PDF</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
               </div>
-              <a href="assets/certificates/Completion%20Certificate%20_%20SkillsBuild_Generative%20AI.pdf" target="_blank" rel="noopener noreferrer" class="project-link" style="color:var(--accent-primary);">Buka Sertifikat PDF ↗</a>
-            </div>
+            </article>
           </div>
 
-          <div style="display:flex; justify-content:center; margin-top:var(--space-8);">
-            <a href="certificate.html" class="btn btn-primary hover-lift">
+          <div style="display:flex; justify-content:center; margin-top:var(--space-10);">
+            <a href="certificate.html" class="btn btn-primary hover-lift" style="border-radius:10px; padding:12px 24px;">
               Lihat Semua 8 Sertifikat Lengkap <span class="hover-arrow-icon">→</span>
             </a>
           </div>
