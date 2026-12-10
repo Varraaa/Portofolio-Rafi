@@ -3021,26 +3021,112 @@ code, pre, .font-mono {
   margin-top: var(--space-8);
 }
 
+@property --silver-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes silverBorderOrbit {
+  from { --silver-angle: 0deg; }
+  to { --silver-angle: 360deg; }
+}
+
 .alfari-stat-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-5);
-  margin-top: var(--space-8);
+  margin-top: var(--space-10);
 }
 
 .alfari-stat-card {
-  background: rgba(7, 7, 26, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  text-align: center;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  background: rgba(10, 13, 26, 0.88);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: left;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.alfari-stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: 16px;
+  background: conic-gradient(
+    from var(--silver-angle),
+    rgba(255, 255, 255, 0.06) 0deg,
+    rgba(255, 255, 255, 0.06) 275deg,
+    rgba(203, 213, 225, 0.65) 315deg,
+    #ffffff 336deg,
+    rgba(203, 213, 225, 0.5) 352deg,
+    rgba(255, 255, 255, 0.06) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: silverBorderOrbit 4.5s linear infinite;
+}
+
+.alfari-stat-card:nth-child(2)::before {
+  animation-delay: -1.5s;
+}
+
+.alfari-stat-card:nth-child(3)::before {
+  animation-delay: -3s;
 }
 
 .alfari-stat-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(44, 103, 237, 0.45);
-  box-shadow: 0 16px 36px -10px rgba(29, 78, 216, 0.28);
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.75);
+}
+
+.alfari-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.alfari-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  color: #60a5fa;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.alfari-stat-card .stat-value {
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  margin: 0;
+}
+
+.alfari-stat-card .stat-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f0f0ff;
+  margin: 0 0 4px 0;
+}
+
+.alfari-stat-sub {
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 0;
 }
 
 .alfari-tab-bar {
