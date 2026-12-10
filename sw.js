@@ -1,9 +1,9 @@
 /**
  * SERVICE WORKER - NETWORK-FIRST CACHING & OFFLINE FALLBACK
- * M Rafi Hibatulloh Portfolio (v4.2)
+ * M Rafi Hibatulloh Portfolio (v4.3)
  */
 
-const CACHE_NAME = 'rafi-portfolio-v4.2';
+const CACHE_NAME = 'rafi-portfolio-v4.3';
 const ASSETS_TO_CACHE = [
   './',
   'index.html',
