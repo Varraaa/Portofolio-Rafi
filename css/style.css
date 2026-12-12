@@ -3706,7 +3706,7 @@ code, pre, .font-mono {
 }
 
 
-/* FIND ME Stacked Social Cards (Instagram, TikTok, GitHub) matching video reference */
+/* FIND ME Stacked Social & Contact Cards (WhatsApp, Email, Instagram, TikTok, GitHub) */
 .findme-stack {
   display: flex;
   flex-direction: column;
@@ -3715,37 +3715,60 @@ code, pre, .font-mono {
 }
 
 .findme-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 18px;
-  background: rgba(12, 16, 30, 0.85);
+  padding: 15px 20px;
+  background: rgba(11, 14, 28, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 14px;
   text-decoration: none;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              background 0.28s ease,
-              border-color 0.28s ease,
-              box-shadow 0.28s ease;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.findme-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.findme-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .findme-card-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 15px;
 }
 
 .findme-icon {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.findme-card:hover .findme-icon {
+  transform: scale(1.08);
 }
 
 .findme-name {
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 700;
   color: #f8fafc;
   margin: 0;
@@ -3762,43 +3785,73 @@ code, pre, .font-mono {
 .findme-arrow {
   font-size: 15px;
   color: #94a3b8;
-  transition: color 0.25s ease, transform 0.25s ease;
+  transition: color 0.25s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .findme-card:hover {
   transform: translateX(4px);
 }
 
+.findme-card:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
 .findme-card:hover .findme-arrow {
-  transform: translate(2px, -2px);
+  transform: translate(3px, -3px);
 }
 
-/* Instagram Hover: Warm pink-amber wash */
+/* WhatsApp Hover */
+.findme-wa::before {
+  background: linear-gradient(90deg, rgba(37, 211, 102, 0.20) 0%, rgba(16, 185, 129, 0.08) 100%);
+  border-right: 2px solid rgba(37, 211, 102, 0.7);
+}
+.findme-wa:hover {
+  border-color: rgba(37, 211, 102, 0.45);
+  box-shadow: 0 10px 26px -8px rgba(37, 211, 102, 0.25);
+}
+.findme-wa:hover .findme-arrow { color: #25d366; }
+
+/* Email Hover */
+.findme-mail::before {
+  background: linear-gradient(90deg, rgba(66, 133, 244, 0.20) 0%, rgba(234, 67, 53, 0.12) 100%);
+  border-right: 2px solid rgba(66, 133, 244, 0.75);
+}
+.findme-mail:hover {
+  border-color: rgba(66, 133, 244, 0.48);
+  box-shadow: 0 10px 26px -8px rgba(66, 133, 244, 0.26);
+}
+.findme-mail:hover .findme-arrow { color: #60a5fa; }
+
+/* Instagram Hover */
+.findme-ig::before {
+  background: linear-gradient(90deg, rgba(225, 48, 108, 0.22) 0%, rgba(245, 133, 41, 0.12) 100%);
+  border-right: 2px solid rgba(225, 48, 108, 0.75);
+}
 .findme-ig:hover {
-  background: linear-gradient(90deg, rgba(225, 48, 108, 0.20) 0%, rgba(245, 133, 41, 0.12) 100%);
   border-color: rgba(225, 48, 108, 0.48);
-  box-shadow: 0 10px 24px -8px rgba(225, 48, 108, 0.28);
+  box-shadow: 0 10px 26px -8px rgba(225, 48, 108, 0.28);
 }
-.findme-ig:hover .findme-arrow {
-  color: #f43f5e;
-}
+.findme-ig:hover .findme-arrow { color: #f43f5e; }
 
-/* TikTok Hover: Cyan-rose wash */
+/* TikTok Hover */
+.findme-tt::before {
+  background: linear-gradient(90deg, rgba(37, 244, 238, 0.18) 0%, rgba(254, 44, 85, 0.16) 100%);
+  border-right: 2px solid rgba(37, 244, 238, 0.75);
+}
 .findme-tt:hover {
-  background: linear-gradient(90deg, rgba(37, 244, 238, 0.16) 0%, rgba(254, 44, 85, 0.16) 100%);
   border-color: rgba(37, 244, 238, 0.45);
-  box-shadow: 0 10px 24px -8px rgba(37, 244, 238, 0.22);
+  box-shadow: 0 10px 26px -8px rgba(37, 244, 238, 0.22);
 }
-.findme-tt:hover .findme-arrow {
-  color: #25f4ee;
-}
+.findme-tt:hover .findme-arrow { color: #25f4ee; }
 
-/* GitHub Hover: Crisp monochrome slate wash */
+/* GitHub Hover */
+.findme-gh::before {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.10) 0%, rgba(148, 163, 184, 0.06) 100%);
+  border-right: 2px solid rgba(255, 255, 255, 0.6);
+}
 .findme-gh:hover {
-  background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.30);
-  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.65);
 }
-.findme-gh:hover .findme-arrow {
-  color: #ffffff;
-}
+.findme-gh:hover .findme-arrow { color: #ffffff; }
