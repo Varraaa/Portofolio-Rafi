@@ -71,30 +71,46 @@
   // --- 2. Mobile Drawer Navigation ---
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
+  const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+
+  function setDrawerState(open) {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.classList.toggle('open', open);
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.innerHTML = open ? '&times;' : '&#9776;';
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
 
   if (menuToggle && mobileDrawer) {
     menuToggle.addEventListener('click', function (e) {
       e.stopPropagation();
-      const isOpen = mobileDrawer.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.innerHTML = isOpen ? '&times;' : '&#9776;';
+      setDrawerState(!mobileDrawer.classList.contains('open'));
     });
+
+    if (mobileDrawerClose) {
+      mobileDrawerClose.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setDrawerState(false);
+      });
+    }
 
     // Close on link click
     mobileDrawer.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.innerHTML = '&#9776;';
-      });
+      link.addEventListener('click', () => setDrawerState(false));
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        setDrawerState(false);
+      }
     });
 
     // Close on outside click
     document.addEventListener('click', function (e) {
-      if (!mobileDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
-        mobileDrawer.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.innerHTML = '&#9776;';
+      if (mobileDrawer.classList.contains('open') && !mobileDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
+        setDrawerState(false);
       }
     });
   }

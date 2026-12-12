@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css?v=6.8">
+  <link rel="stylesheet" href="css/style.css?v=6.9">
   <style>
     /* Styling khusus pratinjau sertifikat image */
     .cert-img-frame {
@@ -201,27 +201,45 @@
     </div>
   </header>
 
-  <!-- FROSTED GLASS MOBILE DROPDOWN -->
-  <div id="mobile-drawer" class="mobile-drawer">
-    <a href="index.html#home" class="mobile-nav-link">
-      <span>Home</span>
-      <span class="font-mono" style="font-size:11px;">01</span>
-    </a>
-    <a href="index.html#about" class="mobile-nav-link">
-      <span>About</span>
-      <span class="font-mono" style="font-size:11px;">02</span>
-    </a>
-    <a href="index.html#portfolio" class="mobile-nav-link active">
-      <span>Portfolio</span>
-      <span class="font-mono" style="font-size:11px;">03</span>
-    </a>
-    <a href="index.html#contact" class="mobile-nav-link">
-      <span>Contact</span>
-      <span class="font-mono" style="font-size:11px;">04</span>
-    </a>
-    <a href="index.html#contact" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:6px;">
-      Hubungi Saya →
-    </a>
+  <!-- FULLSCREEN MOBILE NAVIGATION DRAWER -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-top">
+      <button type="button" id="mobile-drawer-close" class="mobile-drawer-close" aria-label="Tutup Menu Mobile">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer-body">
+      <p class="mobile-drawer-kicker">NAVIGATION</p>
+      <nav class="mobile-drawer-nav" aria-label="Navigasi Mobile">
+        <a href="index.html#home" class="mobile-nav-link">
+          <span class="mobile-nav-num">01</span>
+          <span class="mobile-nav-label">HOME</span>
+        </a>
+        <a href="index.html#about" class="mobile-nav-link">
+          <span class="mobile-nav-num">02</span>
+          <span class="mobile-nav-label">ABOUT</span>
+        </a>
+        <a href="index.html#portfolio" class="mobile-nav-link active">
+          <span class="mobile-nav-num">03</span>
+          <span class="mobile-nav-label">PORTFOLIO</span>
+        </a>
+        <a href="index.html#contact" class="mobile-nav-link">
+          <span class="mobile-nav-num">04</span>
+          <span class="mobile-nav-label">CONTACT</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="mobile-drawer-footer">
+      <a href="https://github.com/Varraaa" target="_blank" rel="noopener noreferrer" class="mobile-drawer-social">GITHUB</a>
+      <a href="https://www.instagram.com/_vaarra?cnvx=bWt5aXgzbHBtOG1u" target="_blank" rel="noopener noreferrer" class="mobile-drawer-social">INSTAGRAM</a>
+      <a href="mailto:mrafi.hiba@gmail.com" class="mobile-drawer-social">EMAIL</a>
+    </div>
   </div>
 
   <main>
@@ -406,9 +424,9 @@
   </button>
 
   <!-- SCRIPTS -->
-  <script src="js/main.js?v=6.8"></script>
-  <script src="js/animations.js?v=6.8"></script>
-  <script src="js/motion.js?v=6.8"></script>
+  <script src="js/main.js?v=6.9"></script>
+  <script src="js/animations.js?v=6.9"></script>
+  <script src="js/motion.js?v=6.9"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const searchInput = document.getElementById('cert-search');
