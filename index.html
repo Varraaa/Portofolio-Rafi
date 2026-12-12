@@ -34,7 +34,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=6.3">
+  <link rel="stylesheet" href="css/style.css?v=6.4">
 
   <!-- Schema.org Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -285,7 +285,7 @@
               Education</h3>
             <div style="display:flex; flex-direction:column; gap:var(--space-4);">
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=6.3" alt="Logo SMK Negeri 1 Katapang"
+                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=6.4" alt="Logo SMK Negeri 1 Katapang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMK Negeri 1 Katapang</h4>
@@ -294,7 +294,7 @@
                 </div>
               </div>
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=6.3" alt="Logo SMP Negeri 1 Soreang"
+                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=6.4" alt="Logo SMP Negeri 1 Soreang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMP Negeri 1 Soreang</h4>
@@ -918,9 +918,9 @@
   </button>
 
   <!-- GLOBAL SCRIPTS -->
-  <script src="js/main.js?v=6.3"></script>
-  <script src="js/animations.js?v=6.3"></script>
-  <script src="js/motion.js?v=6.3"></script>
+  <script src="js/main.js?v=6.4"></script>
+  <script src="js/animations.js?v=6.4"></script>
+  <script src="js/motion.js?v=6.4"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const form = document.getElementById('contact-form');
@@ -1017,7 +1017,6 @@
           if (isSuccess) {
             sentDirectly = true;
             showStatus('Pesan berhasil dikirim. Terima kasih!', true);
-            window.showToast('Pesan berhasil dikirim ke mrafi.hiba@gmail.com!');
             form.reset();
             charCounter.textContent = '0 / 500';
             [nameInput, emailInput, subjectInput, messageInput].forEach(el => el.classList.remove('is-valid', 'is-invalid'));
