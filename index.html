@@ -34,7 +34,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=6.4">
+  <link rel="stylesheet" href="css/style.css?v=6.5">
 
   <!-- Schema.org Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -285,7 +285,7 @@
               Education</h3>
             <div style="display:flex; flex-direction:column; gap:var(--space-4);">
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=6.4" alt="Logo SMK Negeri 1 Katapang"
+                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=6.5" alt="Logo SMK Negeri 1 Katapang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMK Negeri 1 Katapang</h4>
@@ -294,7 +294,7 @@
                 </div>
               </div>
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=6.4" alt="Logo SMP Negeri 1 Soreang"
+                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=6.5" alt="Logo SMP Negeri 1 Soreang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMP Negeri 1 Soreang</h4>
@@ -657,12 +657,11 @@
             <h3 style="font-size:var(--text-xl); font-weight:700; color:#f0f0ff; margin-bottom:var(--space-6);">Hubungi
             </h3>
 
-            <form id="contact-form" class="contact-form" action="https://formsubmit.co/mrafi.hiba@gmail.com"
+            <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit"
               method="POST" novalidate style="border:none; padding:0; background:transparent;">
-              <input type="text" name="_honey" id="contact-honey" style="display:none" tabindex="-1" autocomplete="off">
-              <input type="hidden" name="_captcha" value="false">
-              <input type="hidden" name="_template" value="table">
-              <input type="hidden" name="_subject" value="[Portofolio] Pesan Baru dari Pengunjung Website">
+              <input type="hidden" name="access_key" value="8a251ae3-f0bc-4d02-8a4c-46e432fd9433">
+              <input type="hidden" name="from_name" value="Portofolio M Rafi Hibatulloh">
+              <input type="checkbox" name="botcheck" id="contact-honey" style="display:none" tabindex="-1" autocomplete="off">
 
               <div class="form-group">
                 <label for="contact-name" class="form-label">Nama Lengkap <span
@@ -918,9 +917,9 @@
   </button>
 
   <!-- GLOBAL SCRIPTS -->
-  <script src="js/main.js?v=6.4"></script>
-  <script src="js/animations.js?v=6.4"></script>
-  <script src="js/motion.js?v=6.4"></script>
+  <script src="js/main.js?v=6.5"></script>
+  <script src="js/animations.js?v=6.5"></script>
+  <script src="js/motion.js?v=6.5"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const form = document.getElementById('contact-form');
@@ -950,7 +949,7 @@
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
         const honeyInput = document.getElementById('contact-honey');
-        if (honeyInput && honeyInput.value) return;
+        if (honeyInput && (honeyInput.checked || honeyInput.value)) return;
 
         const ok =
           validateField(nameInput, nameInput.value.trim().length >= 2) &
@@ -995,20 +994,23 @@
 
         let sentDirectly = false;
         try {
-          const payload = new URLSearchParams({
-            name: senderName,
-            email: senderEmail,
-            _replyto: senderEmail,
-            _honey: '',
-            _subject: `[Portofolio] ${msgSubject} - ${senderName}`,
-            message: msgText,
-            _captcha: 'false',
-            _template: 'table'
-          });
-          const res = await fetch('https://formsubmit.co/ajax/mrafi.hiba@gmail.com', {
+          const res = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            headers: { 'Accept': 'application/json' },
-            body: payload
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              access_key: '8a251ae3-f0bc-4d02-8a4c-46e432fd9433',
+              from_name: 'Portofolio M Rafi Hibatulloh',
+              replyto: senderEmail,
+              name: senderName,
+              email: senderEmail,
+              subject: `[Portofolio] ${msgSubject} - ${senderName}`,
+              kategori: msgSubject,
+              message: msgText,
+              botcheck: false
+            })
           });
           const data = await res.json().catch(() => ({}));
           const isSuccess = res.ok && (data.success === true || data.success === 'true');
@@ -1020,12 +1022,8 @@
             form.reset();
             charCounter.textContent = '0 / 500';
             [nameInput, emailInput, subjectInput, messageInput].forEach(el => el.classList.remove('is-valid', 'is-invalid'));
-          } else if (/activat/i.test(serverMsg)) {
-            showStatus('Aktivasi FormSubmit diperlukan: buka Gmail <strong>mrafi.hiba@gmail.com</strong> (cek <strong>Inbox &amp; Spam</strong>) lalu klik tombol <strong>Activate Form</strong> dari FormSubmit.', false);
-            window.showToast('Cek Inbox/Spam mrafi.hiba@gmail.com untuk klik Activate Form.', 5000);
           } else {
             showStatus(serverMsg ? `Gagal mengirim: ${serverMsg}` : 'Pengiriman otomatis belum dapat diproses saat ini. Silakan coba lagi sebentar lagi.', false);
-            window.showToast('Pengiriman belum berhasil, silakan coba lagi.', 3500);
           }
         } catch (err) {
           showStatus('Koneksi ke server email terhalang. Pastikan terhubung ke internet lalu coba lagi.', false);
