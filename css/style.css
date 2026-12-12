@@ -3557,34 +3557,41 @@ code, pre, .font-mono {
 }
 
 
-/* Hero Photo Card Moving Silver Border Line */
+/* Hero Photo Card Moving Silver Border Line (uses ::after to avoid .spotlight-card::before collision) */
 .hero-portrait-frame {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.hero-portrait-frame::before {
+.hero-portrait-frame img {
+  border-radius: 18px;
+}
+
+.hero-portrait-frame::after {
   content: '';
   position: absolute;
   inset: 0;
-  padding: 1.75px;
+  padding: 2px;
   border-radius: 20px;
   background: conic-gradient(
     from var(--silver-angle),
-    rgba(255, 255, 255, 0.06) 0deg,
-    rgba(255, 255, 255, 0.06) 275deg,
-    rgba(203, 213, 225, 0.7) 315deg,
-    #ffffff 336deg,
-    rgba(203, 213, 225, 0.55) 352deg,
-    rgba(255, 255, 255, 0.06) 360deg
+    rgba(255, 255, 255, 0.05) 0deg,
+    rgba(255, 255, 255, 0.05) 265deg,
+    rgba(203, 213, 225, 0.78) 310deg,
+    #ffffff 335deg,
+    rgba(203, 213, 225, 0.65) 352deg,
+    rgba(255, 255, 255, 0.05) 360deg
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
   pointer-events: none;
-  z-index: 4;
+  z-index: 6;
+  opacity: 1 !important;
   animation: silverBorderOrbit 4.5s linear infinite;
 }
 
