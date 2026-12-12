@@ -3704,3 +3704,101 @@ code, pre, .font-mono {
   color: #f0f0ff;
   margin: 0;
 }
+
+
+/* FIND ME Stacked Social Cards (Instagram, TikTok, GitHub) matching video reference */
+.findme-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.findme-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: rgba(12, 16, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.28s ease,
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
+}
+
+.findme-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.findme-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.findme-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.findme-handle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 2px 0 0 0;
+}
+
+.findme-arrow {
+  font-size: 15px;
+  color: #94a3b8;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.findme-card:hover {
+  transform: translateX(4px);
+}
+
+.findme-card:hover .findme-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Instagram Hover: Warm pink-amber wash */
+.findme-ig:hover {
+  background: linear-gradient(90deg, rgba(225, 48, 108, 0.20) 0%, rgba(245, 133, 41, 0.12) 100%);
+  border-color: rgba(225, 48, 108, 0.48);
+  box-shadow: 0 10px 24px -8px rgba(225, 48, 108, 0.28);
+}
+.findme-ig:hover .findme-arrow {
+  color: #f43f5e;
+}
+
+/* TikTok Hover: Cyan-rose wash */
+.findme-tt:hover {
+  background: linear-gradient(90deg, rgba(37, 244, 238, 0.16) 0%, rgba(254, 44, 85, 0.16) 100%);
+  border-color: rgba(37, 244, 238, 0.45);
+  box-shadow: 0 10px 24px -8px rgba(37, 244, 238, 0.22);
+}
+.findme-tt:hover .findme-arrow {
+  color: #25f4ee;
+}
+
+/* GitHub Hover: Crisp monochrome slate wash */
+.findme-gh:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.30);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.65);
+}
+.findme-gh:hover .findme-arrow {
+  color: #ffffff;
+}
