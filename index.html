@@ -34,7 +34,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=6.2">
+  <link rel="stylesheet" href="css/style.css?v=6.3">
 
   <!-- Schema.org Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -285,7 +285,7 @@
               Education</h3>
             <div style="display:flex; flex-direction:column; gap:var(--space-4);">
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=6.2" alt="Logo SMK Negeri 1 Katapang"
+                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=6.3" alt="Logo SMK Negeri 1 Katapang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMK Negeri 1 Katapang</h4>
@@ -294,7 +294,7 @@
                 </div>
               </div>
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=6.2" alt="Logo SMP Negeri 1 Soreang"
+                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=6.3" alt="Logo SMP Negeri 1 Soreang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMP Negeri 1 Soreang</h4>
@@ -918,9 +918,9 @@
   </button>
 
   <!-- GLOBAL SCRIPTS -->
-  <script src="js/main.js?v=6.2"></script>
-  <script src="js/animations.js?v=6.2"></script>
-  <script src="js/motion.js?v=6.2"></script>
+  <script src="js/main.js?v=6.3"></script>
+  <script src="js/animations.js?v=6.3"></script>
+  <script src="js/motion.js?v=6.3"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const form = document.getElementById('contact-form');
@@ -995,19 +995,20 @@
 
         let sentDirectly = false;
         try {
+          const payload = new URLSearchParams({
+            name: senderName,
+            email: senderEmail,
+            _replyto: senderEmail,
+            _honey: '',
+            _subject: `[Portofolio] ${msgSubject} - ${senderName}`,
+            message: msgText,
+            _captcha: 'false',
+            _template: 'table'
+          });
           const res = await fetch('https://formsubmit.co/ajax/mrafi.hiba@gmail.com', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              name: senderName,
-              email: senderEmail,
-              _replyto: senderEmail,
-              _honey: '',
-              subject: `[Portofolio] ${msgSubject} - ${senderName}`,
-              message: msgText,
-              _captcha: 'false',
-              _template: 'table'
-            })
+            headers: { 'Accept': 'application/json' },
+            body: payload
           });
           const data = await res.json().catch(() => ({}));
           const isSuccess = res.ok && (data.success === true || data.success === 'true');
@@ -1021,10 +1022,10 @@
             charCounter.textContent = '0 / 500';
             [nameInput, emailInput, subjectInput, messageInput].forEach(el => el.classList.remove('is-valid', 'is-invalid'));
           } else if (/activat/i.test(serverMsg)) {
-            showStatus('Tautan aktivasi telah dikirim ke <strong>mrafi.hiba@gmail.com</strong> (cek Inbox/Spam). Klik 1x untuk mengaktifkan pengiriman otomatis.', false);
-            window.showToast('Cek inbox mrafi.hiba@gmail.com untuk aktivasi FormSubmit.', 4000);
+            showStatus('Aktivasi FormSubmit diperlukan: buka Gmail <strong>mrafi.hiba@gmail.com</strong> (cek <strong>Inbox &amp; Spam</strong>) lalu klik tombol <strong>Activate Form</strong> dari FormSubmit.', false);
+            window.showToast('Cek Inbox/Spam mrafi.hiba@gmail.com untuk klik Activate Form.', 5000);
           } else {
-            showStatus('Pengiriman otomatis belum dapat diproses saat ini. Silakan coba lagi sebentar lagi.', false);
+            showStatus(serverMsg ? `Gagal mengirim: ${serverMsg}` : 'Pengiriman otomatis belum dapat diproses saat ini. Silakan coba lagi sebentar lagi.', false);
             window.showToast('Pengiriman belum berhasil, silakan coba lagi.', 3500);
           }
         } catch (err) {
