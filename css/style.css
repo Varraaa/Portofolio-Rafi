@@ -3555,3 +3555,35 @@ code, pre, .font-mono {
 .alfari-tech-tile img.tech-logo-invert {
   filter: invert(1) brightness(1.15);
 }
+
+
+/* Hero Photo Card Moving Silver Border Line */
+.hero-portrait-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.hero-portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.75px;
+  border-radius: 20px;
+  background: conic-gradient(
+    from var(--silver-angle),
+    rgba(255, 255, 255, 0.06) 0deg,
+    rgba(255, 255, 255, 0.06) 275deg,
+    rgba(203, 213, 225, 0.7) 315deg,
+    #ffffff 336deg,
+    rgba(203, 213, 225, 0.55) 352deg,
+    rgba(255, 255, 255, 0.06) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+  animation: silverBorderOrbit 4.5s linear infinite;
+}
