@@ -3763,6 +3763,17 @@ code, pre, .font-mono {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.findme-icon img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+}
+
+.findme-icon img.findme-logo-invert {
+  filter: invert(1) brightness(1.15);
+}
+
 .findme-card:hover .findme-icon {
   transform: scale(1.08);
 }
