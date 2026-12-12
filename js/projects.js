@@ -61,13 +61,7 @@
           }
         });
 
-        let badge = btn.querySelector('.filter-badge');
-        if (!badge) {
-          badge = document.createElement('span');
-          badge.className = 'filter-badge';
-          btn.appendChild(badge);
-        }
-        badge.textContent = matchCount;
+
       });
     }
 
