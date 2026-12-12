@@ -34,7 +34,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=6.5">
+  <link rel="stylesheet" href="css/style.css?v=6.6">
 
   <!-- Schema.org Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -285,7 +285,7 @@
               Education</h3>
             <div style="display:flex; flex-direction:column; gap:var(--space-4);">
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=6.5" alt="Logo SMK Negeri 1 Katapang"
+                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=6.6" alt="Logo SMK Negeri 1 Katapang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMK Negeri 1 Katapang</h4>
@@ -294,7 +294,7 @@
                 </div>
               </div>
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=6.5" alt="Logo SMP Negeri 1 Soreang"
+                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=6.6" alt="Logo SMP Negeri 1 Soreang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMP Negeri 1 Soreang</h4>
@@ -917,9 +917,9 @@
   </button>
 
   <!-- GLOBAL SCRIPTS -->
-  <script src="js/main.js?v=6.5"></script>
-  <script src="js/animations.js?v=6.5"></script>
-  <script src="js/motion.js?v=6.5"></script>
+  <script src="js/main.js?v=6.6"></script>
+  <script src="js/animations.js?v=6.6"></script>
+  <script src="js/motion.js?v=6.6"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const form = document.getElementById('contact-form');
@@ -949,7 +949,7 @@
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
         const honeyInput = document.getElementById('contact-honey');
-        if (honeyInput && (honeyInput.checked || honeyInput.value)) return;
+        if (honeyInput && honeyInput.checked) return;
 
         const ok =
           validateField(nameInput, nameInput.value.trim().length >= 2) &
