@@ -3642,3 +3642,65 @@ code, pre, .font-mono {
   color: #3b82f6;
   margin: 0;
 }
+
+
+/* Editorial Subpage Header (← HOME / 02 —— PROJECTS / Semua project.) */
+.subpage-header {
+  margin-bottom: var(--space-6);
+}
+
+.subpage-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 24px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.subpage-back-link:hover {
+  color: #ffffff;
+  transform: translateX(-3px);
+}
+
+.subpage-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.subpage-kicker-num {
+  color: #3b82f6;
+}
+
+.subpage-kicker-line {
+  width: 36px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.20);
+  display: inline-block;
+}
+
+.subpage-kicker-label {
+  color: #94a3b8;
+}
+
+.subpage-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: #f0f0ff;
+  margin: 0;
+}
