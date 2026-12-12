@@ -3,7 +3,7 @@
  * M Rafi Hibatulloh Portfolio (v5.3)
  */
 
-const CACHE_NAME = 'rafi-portfolio-v5.7';
+const CACHE_NAME = 'rafi-portfolio-v5.8';
 const ASSETS_TO_CACHE = [
   './',
   'index.html',
