@@ -34,7 +34,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=5.9">
+  <link rel="stylesheet" href="css/style.css?v=6.0">
 
   <!-- Schema.org Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -285,7 +285,7 @@
               Education</h3>
             <div style="display:flex; flex-direction:column; gap:var(--space-4);">
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=5.9" alt="Logo SMK Negeri 1 Katapang"
+                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=6.0" alt="Logo SMK Negeri 1 Katapang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMK Negeri 1 Katapang</h4>
@@ -294,7 +294,7 @@
                 </div>
               </div>
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=5.9" alt="Logo SMP Negeri 1 Soreang"
+                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=6.0" alt="Logo SMP Negeri 1 Soreang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMP Negeri 1 Soreang</h4>
@@ -710,6 +710,9 @@
                 style="width:100%; justify-content:center;">
                 <span id="submit-btn-text">Kirim Pesan</span> →
               </button>
+              <div id="contact-status" role="status" aria-live="polite"
+                style="display:none; margin-top:14px; padding:12px 14px; border-radius:10px; font-size:13px; line-height:1.5; background:rgba(44,103,237,0.14); border:1px solid rgba(44,103,237,0.45); color:#dbeafe;">
+              </div>
             </form>
           </div>
 
@@ -943,9 +946,9 @@
   </div>
 
   <!-- GLOBAL SCRIPTS -->
-  <script src="js/main.js?v=5.9"></script>
-  <script src="js/animations.js?v=5.9"></script>
-  <script src="js/motion.js?v=5.9"></script>
+  <script src="js/main.js?v=6.0"></script>
+  <script src="js/animations.js?v=6.0"></script>
+  <script src="js/motion.js?v=6.0"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const form = document.getElementById('contact-form');
@@ -1013,7 +1016,13 @@
 
         const modalTitleEl = document.getElementById('modal-title');
         const modalDescEl = modal.querySelector('.modal-desc');
+        const statusBox = document.getElementById('contact-status');
+        if (statusBox) {
+          statusBox.style.display = 'none';
+          statusBox.textContent = '';
+        }
 
+        let sentDirectly = false;
         try {
           const res = await fetch('https://formsubmit.co/ajax/mrafi.hiba@gmail.com', {
             method: 'POST',
@@ -1034,9 +1043,12 @@
           const serverMsg = String(data.message || '');
 
           if (isSuccess) {
-            modalTitleEl.textContent = 'Pesan Berhasil Terkirim!';
-            modalDescEl.innerHTML = 'Pesan Anda telah berhasil dikirimkan ke <strong>mrafi.hiba@gmail.com</strong>. Terima kasih!';
-            window.showToast('Pesan berhasil terkirim ke mrafi.hiba@gmail.com!');
+            sentDirectly = true;
+            if (statusBox) {
+              statusBox.innerHTML = '<strong>✓ Terkirim!</strong> Pesan Anda telah otomatis dikirim ke <strong>mrafi.hiba@gmail.com</strong>.';
+              statusBox.style.display = 'block';
+            }
+            window.showToast('Pesan berhasil dikirim ke mrafi.hiba@gmail.com!');
             form.reset();
             charCounter.textContent = '0 / 500';
             [nameInput, emailInput, subjectInput, messageInput].forEach(el => el.classList.remove('is-valid', 'is-invalid'));
@@ -1055,8 +1067,13 @@
           window.showToast('Koneksi terhalang. Gunakan tombol Email/WhatsApp.', 3500);
         } finally {
           submitBtn.disabled = false;
-          btnText.textContent = orig;
-          modal.classList.add('open');
+          if (sentDirectly) {
+            btnText.textContent = 'Pesan Terkirim ✓';
+            setTimeout(() => { btnText.textContent = orig; }, 3000);
+          } else {
+            btnText.textContent = orig;
+            modal.classList.add('open');
+          }
         }
       });
 
