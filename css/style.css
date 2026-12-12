@@ -2155,7 +2155,7 @@ code, pre, .font-mono {
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
+  color: #1d4ed8;
   margin-bottom: 14px;
   display: flex;
   align-items: center;
@@ -2192,7 +2192,7 @@ code, pre, .font-mono {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-primary);
+  color: #1d4ed8;
   margin-bottom: 22px;
   display: flex;
   align-items: center;
