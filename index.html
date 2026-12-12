@@ -34,7 +34,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=6.0">
+  <link rel="stylesheet" href="css/style.css?v=6.1">
 
   <!-- Schema.org Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -285,7 +285,7 @@
               Education</h3>
             <div style="display:flex; flex-direction:column; gap:var(--space-4);">
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=6.0" alt="Logo SMK Negeri 1 Katapang"
+                <img src="assets/logo-sekolah/logo-smkn1katapang.png?v=6.1" alt="Logo SMK Negeri 1 Katapang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMK Negeri 1 Katapang</h4>
@@ -294,7 +294,7 @@
                 </div>
               </div>
               <div class="alfari-edu-card">
-                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=6.0" alt="Logo SMP Negeri 1 Soreang"
+                <img src="assets/logo-sekolah/logo-smpn1soreang.png?v=6.1" alt="Logo SMP Negeri 1 Soreang"
                   class="alfari-edu-logo" loading="lazy">
                 <div class="alfari-edu-info">
                   <h4>SMP Negeri 1 Soreang</h4>
@@ -707,8 +707,10 @@
               </div>
 
               <button type="submit" id="submit-btn" class="btn btn-primary hover-lift"
-                style="width:100%; justify-content:center;">
-                <span id="submit-btn-text">Kirim Pesan</span> →
+                style="width:100%; justify-content:center; border-radius:10px; gap:8px;">
+                <span id="submit-btn-icon" aria-hidden="true" style="display:none; align-items:center;"></span>
+                <span id="submit-btn-text">Kirim Pesan</span>
+                <span id="submit-btn-arrow" aria-hidden="true">→</span>
               </button>
               <div id="contact-status" role="status" aria-live="polite"
                 style="display:none; margin-top:14px; padding:12px 14px; border-radius:10px; font-size:13px; line-height:1.5; background:rgba(44,103,237,0.14); border:1px solid rgba(44,103,237,0.45); color:#dbeafe;">
@@ -910,45 +912,10 @@
     </svg>
   </button>
 
-  <!-- CONFIRMATION MODAL -->
-  <div id="contact-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-dialog">
-      <div class="modal-icon-circle" style="color:var(--accent-primary);">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </div>
-      <h3 id="modal-title" class="modal-title">Pesan Tervalidasi!</h3>
-      <p class="modal-desc">
-        Pesan Anda telah divalidasi dan disiapkan. Pilih jalur pengiriman di bawah ini:
-      </p>
-      <div class="modal-summary-box">
-        <div><span class="modal-summary-label">Pengirim:</span> <span id="summary-name">-</span> (<span
-            id="summary-email">-</span>)</div>
-        <div><span class="modal-summary-label">Perihal:</span> <span id="summary-subject">-</span></div>
-        <div style="margin-top:6px; border-top:1px solid var(--border-subtle); padding-top:6px;">
-          <span class="modal-summary-label">Isi Pesan:</span>
-          <p id="summary-message" style="color:var(--text-primary); margin-top:2px; font-style:italic;">-</p>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <a id="modal-send-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary hover-lift"
-          style="width:100%; justify-content:center;">Kirim via WhatsApp</a>
-        <a id="modal-send-email" href="#" class="btn btn-secondary" style="width:100%; justify-content:center;">Kirim
-          via Email (mailto)</a>
-        <button type="button" id="modal-copy-btn" class="btn btn-outline btn-sm"
-          style="width:100%; justify-content:center;">Salin Teks Pesan</button>
-        <button type="button" id="modal-close-btn" class="btn btn-sm"
-          style="color:var(--text-dim); margin-top:4px;">Tutup Jendela</button>
-      </div>
-    </div>
-  </div>
-
   <!-- GLOBAL SCRIPTS -->
-  <script src="js/main.js?v=6.0"></script>
-  <script src="js/animations.js?v=6.0"></script>
-  <script src="js/motion.js?v=6.0"></script>
+  <script src="js/main.js?v=6.1"></script>
+  <script src="js/animations.js?v=6.1"></script>
+  <script src="js/motion.js?v=6.1"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const form = document.getElementById('contact-form');
@@ -960,16 +927,10 @@
       const charCounter = document.getElementById('char-counter');
       const submitBtn = document.getElementById('submit-btn');
       const btnText = document.getElementById('submit-btn-text');
-      const modal = document.getElementById('contact-modal');
-      const summaryName = document.getElementById('summary-name');
-      const summaryEmail = document.getElementById('summary-email');
-      const summarySubject = document.getElementById('summary-subject');
-      const summaryMessage = document.getElementById('summary-message');
-      const btnModalWhatsApp = document.getElementById('modal-send-wa');
-      const btnModalEmail = document.getElementById('modal-send-email');
-      const btnModalCopy = document.getElementById('modal-copy-btn');
-      const btnModalClose = document.getElementById('modal-close-btn');
-      let currentRawMessage = '';
+      const btnIcon = document.getElementById('submit-btn-icon');
+      const btnArrow = document.getElementById('submit-btn-arrow');
+      const statusBox = document.getElementById('contact-status');
+      const checkSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 
       messageInput.addEventListener('input', function () {
         charCounter.textContent = `${this.value.length} / 500`;
@@ -1003,20 +964,10 @@
         const msgText = messageInput.value.trim();
 
         submitBtn.disabled = true;
-        const orig = btnText.textContent;
-        btnText.textContent = 'Mengirim ke mrafi.hiba@gmail.com...';
-
-        currentRawMessage = `Halo M Rafi Hibatulloh,\n\nNama: ${senderName}\nEmail: ${senderEmail}\nKeperluan: ${msgSubject}\n\nPesan:\n${msgText}`;
-        btnModalWhatsApp.href = `https://wa.me/6281297577567?text=${encodeURIComponent(currentRawMessage)}`;
-        btnModalEmail.href = `mailto:mrafi.hiba@gmail.com?subject=${encodeURIComponent(`[Inquiry] ${msgSubject} - ${senderName}`)}&body=${encodeURIComponent(currentRawMessage)}`;
-        summaryName.textContent = senderName;
-        summaryEmail.textContent = senderEmail;
-        summarySubject.textContent = msgSubject;
-        summaryMessage.textContent = `"${msgText}"`;
-
-        const modalTitleEl = document.getElementById('modal-title');
-        const modalDescEl = modal.querySelector('.modal-desc');
-        const statusBox = document.getElementById('contact-status');
+        const origText = btnText.textContent;
+        btnText.textContent = 'Mengirim...';
+        if (btnIcon) { btnIcon.innerHTML = ''; btnIcon.style.display = 'none'; }
+        if (btnArrow) btnArrow.style.display = 'none';
         if (statusBox) {
           statusBox.style.display = 'none';
           statusBox.textContent = '';
@@ -1053,35 +1004,44 @@
             charCounter.textContent = '0 / 500';
             [nameInput, emailInput, subjectInput, messageInput].forEach(el => el.classList.remove('is-valid', 'is-invalid'));
           } else if (/activat/i.test(serverMsg)) {
-            modalTitleEl.textContent = 'Aktivasi Email Diperlukan';
-            modalDescEl.innerHTML = 'FormSubmit telah mengirimkan tautan aktivasi ke <strong>mrafi.hiba@gmail.com</strong> (cek Inbox/Spam). Untuk pengiriman instan sekarang, gunakan tombol WhatsApp atau Email di bawah:';
+            if (statusBox) {
+              statusBox.innerHTML = 'Tautan aktivasi telah dikirim ke <strong>mrafi.hiba@gmail.com</strong> (cek Inbox/Spam). Klik tautan tersebut 1 kali untuk mengaktifkan pengiriman otomatis.';
+              statusBox.style.display = 'block';
+            }
             window.showToast('Cek inbox mrafi.hiba@gmail.com untuk aktivasi FormSubmit.', 4000);
           } else {
-            modalTitleEl.textContent = 'Pengiriman Otomatis Terkendala';
-            modalDescEl.innerHTML = 'Pengiriman otomatis belum dapat diproses saat ini. Silakan kirim pesan Anda langsung melalui tombol <strong>WhatsApp</strong> atau <strong>Email (mailto)</strong> di bawah:';
-            window.showToast('Gunakan tombol Email atau WhatsApp pada jendela konfirmasi.', 3500);
+            if (statusBox) {
+              statusBox.textContent = 'Pengiriman otomatis belum dapat diproses saat ini. Silakan coba lagi sebentar lagi.';
+              statusBox.style.display = 'block';
+            }
+            window.showToast('Pengiriman belum berhasil, silakan coba lagi.', 3500);
           }
         } catch (err) {
-          modalTitleEl.textContent = 'Pengiriman Otomatis Terkendala';
-          modalDescEl.innerHTML = 'Koneksi ke server email terhalang atau halaman dibuka secara lokal. Silakan kirim langsung via <strong>WhatsApp</strong> atau <strong>Email (mailto)</strong> di bawah:';
-          window.showToast('Koneksi terhalang. Gunakan tombol Email/WhatsApp.', 3500);
+          if (statusBox) {
+            statusBox.textContent = 'Koneksi ke server email terhalang. Pastikan terhubung ke internet lalu coba lagi.';
+            statusBox.style.display = 'block';
+          }
+          window.showToast('Koneksi terhalang. Silakan coba lagi.', 3500);
         } finally {
           submitBtn.disabled = false;
           if (sentDirectly) {
-            btnText.textContent = 'Pesan Terkirim ✓';
-            setTimeout(() => { btnText.textContent = orig; }, 3000);
+            if (btnIcon) {
+              btnIcon.innerHTML = checkSvg;
+              btnIcon.style.display = 'inline-flex';
+            }
+            btnText.textContent = 'Pesan Terkirim';
+            setTimeout(() => {
+              if (btnIcon) { btnIcon.innerHTML = ''; btnIcon.style.display = 'none'; }
+              if (btnArrow) btnArrow.style.display = 'inline';
+              btnText.textContent = origText;
+            }, 3500);
           } else {
-            btnText.textContent = orig;
-            modal.classList.add('open');
+            if (btnIcon) { btnIcon.innerHTML = ''; btnIcon.style.display = 'none'; }
+            if (btnArrow) btnArrow.style.display = 'inline';
+            btnText.textContent = origText;
           }
         }
       });
-
-      if (btnModalCopy) {
-        btnModalCopy.addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(currentRawMessage).then(() => window.showToast('Teks pesan disalin!')));
-      }
-      btnModalClose.addEventListener('click', () => { modal.classList.remove('open'); form.reset(); charCounter.textContent = '0 / 500'; });
-      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
     });
   </script>
 </body>
