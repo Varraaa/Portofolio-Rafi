@@ -659,6 +659,7 @@
 
             <form id="contact-form" class="contact-form" action="https://formsubmit.co/mrafi.hiba@gmail.com"
               method="POST" novalidate style="border:none; padding:0; background:transparent;">
+              <input type="text" name="_honey" id="contact-honey" style="display:none" tabindex="-1" autocomplete="off">
               <input type="hidden" name="_captcha" value="false">
               <input type="hidden" name="_template" value="table">
               <input type="hidden" name="_subject" value="[Portofolio] Pesan Baru dari Pengunjung Website">
@@ -979,6 +980,9 @@
 
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
+        const honeyInput = document.getElementById('contact-honey');
+        if (honeyInput && honeyInput.value) return;
+
         const ok =
           validateField(nameInput, nameInput.value.trim().length >= 2) &
           validateField(emailInput, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) &
@@ -1007,18 +1011,49 @@
         summarySubject.textContent = msgSubject;
         summaryMessage.textContent = `"${msgText}"`;
 
+        const modalTitleEl = document.getElementById('modal-title');
+        const modalDescEl = modal.querySelector('.modal-desc');
+
         try {
           const res = await fetch('https://formsubmit.co/ajax/mrafi.hiba@gmail.com', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ name: senderName, email: senderEmail, subject: `[Portofolio] ${msgSubject} - ${senderName}`, message: msgText, _captcha: 'false', _template: 'table' })
+            body: JSON.stringify({
+              name: senderName,
+              email: senderEmail,
+              _replyto: senderEmail,
+              _honey: '',
+              subject: `[Portofolio] ${msgSubject} - ${senderName}`,
+              message: msgText,
+              _captcha: 'false',
+              _template: 'table'
+            })
           });
-          if (res.ok) {
-            document.getElementById('modal-title').textContent = 'Pesan Berhasil Terkirim!';
-            modal.querySelector('.modal-desc').innerHTML = 'Pesan Anda telah dikirimkan ke <strong>mrafi.hiba@gmail.com</strong>.';
+          const data = await res.json().catch(() => ({}));
+          const isSuccess = res.ok && (data.success === true || data.success === 'true');
+          const serverMsg = String(data.message || '');
+
+          if (isSuccess) {
+            modalTitleEl.textContent = 'Pesan Berhasil Terkirim!';
+            modalDescEl.innerHTML = 'Pesan Anda telah berhasil dikirimkan ke <strong>mrafi.hiba@gmail.com</strong>. Terima kasih!';
             window.showToast('Pesan berhasil terkirim ke mrafi.hiba@gmail.com!');
+            form.reset();
+            charCounter.textContent = '0 / 500';
+            [nameInput, emailInput, subjectInput, messageInput].forEach(el => el.classList.remove('is-valid', 'is-invalid'));
+          } else if (/activat/i.test(serverMsg)) {
+            modalTitleEl.textContent = 'Aktivasi Email Diperlukan';
+            modalDescEl.innerHTML = 'FormSubmit telah mengirimkan tautan aktivasi ke <strong>mrafi.hiba@gmail.com</strong> (cek Inbox/Spam). Untuk pengiriman instan sekarang, gunakan tombol WhatsApp atau Email di bawah:';
+            window.showToast('Cek inbox mrafi.hiba@gmail.com untuk aktivasi FormSubmit.', 4000);
+          } else {
+            modalTitleEl.textContent = 'Pengiriman Otomatis Terkendala';
+            modalDescEl.innerHTML = 'Pengiriman otomatis belum dapat diproses saat ini. Silakan kirim pesan Anda langsung melalui tombol <strong>WhatsApp</strong> atau <strong>Email (mailto)</strong> di bawah:';
+            window.showToast('Gunakan tombol Email atau WhatsApp pada jendela konfirmasi.', 3500);
           }
-        } catch (err) { } finally {
+        } catch (err) {
+          modalTitleEl.textContent = 'Pengiriman Otomatis Terkendala';
+          modalDescEl.innerHTML = 'Koneksi ke server email terhalang atau halaman dibuka secara lokal. Silakan kirim langsung via <strong>WhatsApp</strong> atau <strong>Email (mailto)</strong> di bawah:';
+          window.showToast('Koneksi terhalang. Gunakan tombol Email/WhatsApp.', 3500);
+        } finally {
           submitBtn.disabled = false;
           btnText.textContent = orig;
           modal.classList.add('open');
