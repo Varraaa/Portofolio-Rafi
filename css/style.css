@@ -3405,6 +3405,8 @@ code, pre, .font-mono {
 }
 
 .alfari-tech-tile {
+  position: relative;
+  overflow: hidden;
   background: rgba(7, 7, 26, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-lg);
@@ -3415,13 +3417,62 @@ code, pre, .font-mono {
   justify-content: center;
   gap: 10px;
   text-align: center;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.alfari-tech-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: var(--radius-lg);
+  background: conic-gradient(
+    from var(--silver-angle),
+    rgba(255, 255, 255, 0.04) 0deg,
+    rgba(255, 255, 255, 0.04) 260deg,
+    rgba(203, 213, 225, 0.7) 305deg,
+    #ffffff 332deg,
+    rgba(226, 232, 240, 0.55) 350deg,
+    rgba(255, 255, 255, 0.04) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.25s ease;
+  animation: silverBorderOrbit 3.6s linear infinite;
+}
+
+.alfari-tech-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.11), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.25s ease;
 }
 
 .alfari-tech-tile:hover {
-  transform: translateY(-4px);
-  border-color: rgba(44, 103, 237, 0.45);
-  box-shadow: 0 12px 28px -8px rgba(29, 78, 216, 0.3);
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.78);
+}
+
+.alfari-tech-tile:hover::before,
+.alfari-tech-tile:hover::after {
+  opacity: 1;
+}
+
+.alfari-tech-tile img,
+.alfari-tech-tile span {
+  position: relative;
+  z-index: 2;
 }
 
 .alfari-tech-tile span {
