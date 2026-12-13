@@ -47,17 +47,28 @@
     updateScrollProgress();
   }
 
-  // --- 2. Kinetic IntersectionObserver Scroll Reveal ---
+  // --- 2. Kinetic IntersectionObserver Scroll Reveal (All Devices) ---
+  const autoCards = document.querySelectorAll(
+    '.alfari-edu-card, .alfari-stat-card, .alfari-portfolio-card, .cert-thumb-card, .alfari-tech-tile, .findme-card, .footer-main-grid > div'
+  );
+  autoCards.forEach((el, idx) => {
+    if (!el.classList.contains('reveal') && !el.classList.contains('motion-reveal')) {
+      el.classList.add('motion-reveal');
+      el.style.transitionDelay = `${(idx % 6) * 55}ms`;
+    }
+  });
+
+  const revealSelector =
+    '.reveal, .reveal-scale, .reveal-left, .reveal-right, .reveal-stagger, .img-reveal, .motion-reveal, .project-card, .feat-card, .service-card, .stat-item, .contact-channel-card, .timeline-item, .editorial-cta-card, .footer-cta-card, .about-portrait-frame, .section-heading, .editorial-card';
+
   if (!prefersReduced && 'IntersectionObserver' in window) {
-    const revealTargets = document.querySelectorAll(
-      '.reveal, .reveal-scale, .reveal-left, .reveal-right, .reveal-stagger, .img-reveal, .project-card, .feat-card, .service-card, .stat-item, .contact-channel-card, .timeline-item, .editorial-cta-card, .footer-cta-card, .about-portrait-frame, .section-heading, .editorial-card'
-    );
+    const revealTargets = document.querySelectorAll(revealSelector);
 
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-          
+
           // If the element has child images or items, activate them smoothly
           const images = entry.target.querySelectorAll('img');
           images.forEach(img => img.classList.add('active'));
@@ -66,16 +77,29 @@
         }
       });
     }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -20px 0px'
+      threshold: 0.06,
+      rootMargin: '0px 0px -12px 0px'
     });
 
     onReady(() => revealTargets.forEach(el => revealObserver.observe(el)));
+
+    // Re-trigger crisp entrance when switching Portfolio tabs on any device
+    document.querySelectorAll('[data-portfolio-tab]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetName = tab.getAttribute('data-portfolio-tab');
+        const panel = document.querySelector(`[data-portfolio-panel="${targetName}"]`);
+        if (!panel) return;
+        panel.classList.remove('is-entering');
+        void panel.offsetWidth;
+        panel.classList.add('is-entering');
+        panel.querySelectorAll('.reveal, .motion-reveal').forEach(child => {
+          child.classList.add('active');
+        });
+      });
+    });
   } else {
     // Fallback: immediate display if reduced motion is requested or unsupported
-    document.querySelectorAll(
-      '.reveal, .reveal-scale, .reveal-left, .reveal-right, .reveal-stagger, .img-reveal, .project-card, .feat-card, .service-card, .stat-item, .contact-channel-card, .timeline-item, .editorial-cta-card, .footer-cta-card, .about-portrait-frame, .section-heading, .editorial-card'
-    ).forEach(el => el.classList.add('active'));
+    document.querySelectorAll(revealSelector).forEach(el => el.classList.add('active'));
   }
 
   // --- 3. 3D Tilt & Spotlight Glow Effect ---
