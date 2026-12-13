@@ -41,11 +41,11 @@
   const firstSection = document.querySelector('main > section:first-of-type');
   const homeHero = document.querySelector('.hero');
   if (homeHero) {
-    register(homeHero.querySelector(':scope > .reveal:first-child'), 0.08, { fade: true });
-    register(homeHero.querySelector('.hero-portrait-frame'), -0.06);
+    register(homeHero.querySelector(':scope > .reveal:first-child'), 0.06);
+    register(homeHero.querySelector('.hero-portrait-frame'), -0.05);
   } else if (firstSection) {
     const head = firstSection.querySelector('.container');
-    register(head, 0.12, { fade: true });
+    register(head, 0.1);
   }
 
   // Inner-image parallax: image drifts inside its (overflow-hidden) frame

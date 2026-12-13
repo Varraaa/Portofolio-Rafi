@@ -84,11 +84,13 @@
   function intro() {
     const hero = $('[data-hero]');
     if (!hero) return;
+    // Ensure parent reveal container is immediately visible so GSAP never reads opacity:0
+    $$('.reveal', hero).forEach(r => r.classList.add('active'));
+
     const tl = gsap.timeline();
     const title = $('[data-hero-title]', hero);
     if (title && window.SplitText) {
       const split = SplitText.create(title, { type: 'words,chars', mask: 'words' });
-      // Preserve gradient color on .hero-gradient-text chars if clipped
       $$('.hero-gradient-text', title).forEach(grad => {
         grad.style.webkitBackgroundClip = 'initial';
         grad.style.backgroundClip = 'initial';
@@ -96,19 +98,28 @@
         grad.style.webkitTextFillColor = '#3b82f6';
         grad.style.color = '#3b82f6';
       });
-      tl.from(split.chars, { yPercent: 110, stagger: 0.022, duration: 0.75 });
+      tl.fromTo(
+        split.chars,
+        { yPercent: 110, autoAlpha: 0 },
+        { yPercent: 0, autoAlpha: 1, stagger: 0.02, duration: 0.7, clearProps: 'opacity,visibility,transform' }
+      );
     }
     const items = $$('[data-hero-item]', hero);
     if (items.length) {
-      tl.from(items, { y: 24, autoAlpha: 0, stagger: 0.09, duration: 0.75 }, '-=0.55');
+      tl.fromTo(
+        items,
+        { y: 20, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, stagger: 0.09, duration: 0.7, clearProps: 'opacity,visibility,transform' },
+        '-=0.45'
+      );
     }
     const photo = $('[data-hero-photo]', hero);
     if (photo) {
       tl.fromTo(
         photo,
-        { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.12 },
-        { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.1, clearProps: 'clipPath,transform' },
-        0.12
+        { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.1 },
+        { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.0, clearProps: 'clipPath,transform' },
+        0.1
       );
     }
   }
