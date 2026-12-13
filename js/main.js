@@ -484,17 +484,32 @@
     }
   }
 
-  // If landing on index.html#section (e.g. from projects.html or certificate.html), jump cleanly without fighting Lenis
-  if (isHomePage && window.location.hash) {
-    const initialTarget = document.querySelector(window.location.hash);
-    if (initialTarget) {
-      requestAnimationFrame(() => {
-        const header = document.querySelector('.navbar');
-        const headerOffset = header ? header.offsetHeight + 20 : 80;
-        const top = initialTarget.getBoundingClientRect().top + window.pageYOffset - headerOffset;
-        window.scrollTo(0, Math.max(0, top));
-      });
+  // If landing on index.html#section (e.g. from projects.html or certificate.html), jump reliably to that section after layout & Lenis init
+  const initialHash = isHomePage ? window.location.hash : '';
+  function scrollToInitialHash() {
+    if (!initialHash || initialHash.length <= 1) return;
+    const targetEl = document.querySelector(initialHash);
+    if (!targetEl) return;
+    const header = document.querySelector('.navbar');
+    const headerOffset = header ? header.offsetHeight + 20 : 80;
+    if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+      window.lenis.scrollTo(targetEl, { immediate: true, offset: -headerOffset });
+    } else {
+      const top = targetEl.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+      window.scrollTo(0, Math.max(0, top));
     }
+  }
+
+  if (initialHash) {
+    (window.onPageReady || function (fn) { fn(); })(() => {
+      requestAnimationFrame(() => {
+        scrollToInitialHash();
+        setTimeout(scrollToInitialHash, 80);
+      });
+    });
+    window.addEventListener('load', () => {
+      scrollToInitialHash();
+    }, { once: true });
   }
   cleanRootUrl();
 
