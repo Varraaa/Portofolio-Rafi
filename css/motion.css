@@ -27,41 +27,38 @@ html.lenis, html.lenis body { height: auto; }
   pointer-events: none;
 }
 
-/* Navbar auto-hide & active state */
+/* Navbar active state (stays fixed on scroll) */
 [data-nav] {
-  transition: transform var(--dur-base) var(--ease-out), background var(--dur-base) ease;
-}
-[data-nav].is-hidden:not(:focus-within) {
-  transform: translateX(-50%) translateY(-130%);
+  transition: background var(--dur-base) ease;
 }
 [data-nav] a[aria-current="true"] {
   color: #ffffff;
   background: rgba(44, 103, 237, 0.22);
 }
 
-/* Cursor ring (desktop fine pointer only; native cursor remains visible) */
-.cursor-ring {
+/* Soft ambient cursor glow (no circle outline) */
+.cursor-glow {
   position: fixed;
   top: 0;
   left: 0;
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
-  border: 1.5px solid rgba(56, 189, 248, 0.72);
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
   border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(44, 103, 237, 0.16) 0%,
+    rgba(56, 189, 248, 0.08) 34%,
+    transparent 70%
+  );
+  filter: blur(10px);
+  mix-blend-mode: screen;
   pointer-events: none;
   z-index: 9998;
   opacity: 0;
-  transition: width .25s var(--ease-out), height .25s var(--ease-out),
-              margin .25s var(--ease-out), background-color .25s, opacity .25s;
+  transition: opacity .3s ease;
 }
-.cursor-ring.is-visible { opacity: .75; }
-.cursor-ring.is-active {
-  width: 52px;
-  height: 52px;
-  margin: -26px 0 0 -26px;
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-}
+.cursor-glow.is-visible { opacity: 1; }
 
 /* Spotlight glow on cards */
 [data-spotlight] { position: relative; isolation: isolate; }

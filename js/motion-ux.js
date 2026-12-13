@@ -65,20 +65,18 @@
     gsap.ticker.lagSmoothing(0);
   }
 
-  /* ---------- Scroll Progress Bar & Auto-Hide Navbar ---------- */
+  /* ---------- Scroll Progress Bar (Navbar always stays fixed) ---------- */
   let bar = $('.scroll-progress');
   if (!bar) {
     bar = Object.assign(document.createElement('div'), { className: 'scroll-progress' });
     bar.setAttribute('aria-hidden', 'true');
     document.body.append(bar);
   }
-  const nav = $('[data-nav]');
   ScrollTrigger.create({
     start: 0,
     end: 'max',
     onUpdate: self => {
       gsap.set(bar, { scaleX: self.progress });
-      nav?.classList.toggle('is-hidden', self.direction === 1 && self.scroll() > 200);
     }
   });
 
@@ -178,16 +176,15 @@
     el.addEventListener('pointerleave', () => { rx(0); ry(0); });
   });
 
-  const ring = Object.assign(document.createElement('div'), { className: 'cursor-ring' });
-  ring.setAttribute('aria-hidden', 'true');
-  document.body.append(ring);
-  const cx = gsap.quickTo(ring, 'x', { duration: 0.32, ease: 'power3' });
-  const cy = gsap.quickTo(ring, 'y', { duration: 0.32, ease: 'power3' });
+  const glow = Object.assign(document.createElement('div'), { className: 'cursor-glow' });
+  glow.setAttribute('aria-hidden', 'true');
+  document.body.append(glow);
+  const cx = gsap.quickTo(glow, 'x', { duration: 0.35, ease: 'power3' });
+  const cy = gsap.quickTo(glow, 'y', { duration: 0.35, ease: 'power3' });
   window.addEventListener('pointermove', e => {
-    ring.classList.add('is-visible');
+    glow.classList.add('is-visible');
     cx(e.clientX);
     cy(e.clientY);
-    ring.classList.toggle('is-active', !!e.target.closest('a, button, [data-tilt]'));
   });
-  document.documentElement.addEventListener('pointerleave', () => ring.classList.remove('is-visible'));
+  document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('is-visible'));
 })();
