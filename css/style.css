@@ -3453,6 +3453,11 @@ code, pre, .font-mono {
   z-index: 3;
   transition: opacity 0.25s ease;
   animation: silverBorderOrbit 3.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.alfari-tech-tile:hover::before {
+  animation-play-state: running;
 }
 
 .alfari-tech-tile::after {

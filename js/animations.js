@@ -21,7 +21,7 @@
 
   // --- 2. Bidirectional Kinetic Scroll Reveal (Up & Down + Post-Loader Choreography) ---
   const autoCards = document.querySelectorAll(
-    '.alfari-edu-card, .alfari-stat-card, .alfari-portfolio-card, .cert-thumb-card, .alfari-tech-tile, .findme-card, .footer-main-grid > div'
+    '.alfari-edu-card, .alfari-stat-card, .alfari-portfolio-card, .cert-thumb-card, .findme-card, .footer-main-grid > div'
   );
   autoCards.forEach((el, idx) => {
     if (!el.classList.contains('reveal') && !el.classList.contains('motion-reveal')) {
@@ -58,19 +58,35 @@
       }, 90);
     });
 
-    // Re-trigger crisp entrance when switching Portfolio tabs on any device
+    // Smooth 60fps Portfolio tab entrance (no double CSS + JS stagger conflict)
     document.querySelectorAll('[data-portfolio-tab]').forEach(tab => {
       tab.addEventListener('click', () => {
         const targetName = tab.getAttribute('data-portfolio-tab');
         const panel = document.querySelector(`[data-portfolio-panel="${targetName}"]`);
         if (!panel) return;
-        panel.classList.remove('is-entering');
-        void panel.offsetWidth;
-        panel.classList.add('is-entering');
         panel.querySelectorAll('.reveal, .motion-reveal').forEach(child => {
-          child.classList.remove('active');
-          requestAnimationFrame(() => child.classList.add('active'));
+          child.classList.add('active');
         });
+        const items = panel.querySelectorAll('.alfari-tech-tile, .alfari-portfolio-card, .cert-thumb-card');
+        if (items.length && window.gsap) {
+          window.gsap.killTweensOf(items);
+          window.gsap.fromTo(
+            items,
+            { y: 14, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.42,
+              stagger: { amount: 0.22, from: 'start' },
+              ease: 'power3.out',
+              clearProps: 'transform,opacity,visibility'
+            }
+          );
+        } else {
+          panel.classList.remove('is-entering');
+          void panel.offsetWidth;
+          panel.classList.add('is-entering');
+        }
       });
     });
   } else {
