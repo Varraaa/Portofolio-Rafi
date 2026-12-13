@@ -78,7 +78,6 @@
     mobileDrawer.classList.toggle('open', open);
     mobileDrawer.setAttribute('aria-hidden', String(!open));
     menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.innerHTML = open ? '&times;' : '&#9776;';
     document.body.style.overflow = open ? 'hidden' : '';
   }
 

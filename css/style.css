@@ -2460,6 +2460,8 @@ code, pre, .font-mono {
 .progress-ring {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   transform: rotate(-90deg);
   pointer-events: none;
 }
@@ -2469,7 +2471,10 @@ code, pre, .font-mono {
 }
 
 .progress-ring-arrow {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 2;
   transition: transform 0.2s ease;
 }
@@ -2492,12 +2497,8 @@ code, pre, .font-mono {
   transform: translateY(0);
 }
 
-.back-to-top-btn svg {
-  transition: transform 0.2s ease;
-}
-
-.back-to-top-btn:hover svg {
-  transform: translateY(-2px);
+.back-to-top-btn:hover .progress-ring-arrow {
+  transform: translate(-50%, calc(-50% - 2px));
 }
 
 @media (max-width: 768px) {
@@ -4076,8 +4077,63 @@ html, body {
   }
 }
 
+/* Mobile Navbar Brand + Divider (hidden on desktop) */
+.mobile-nav-brand,
+.mobile-nav-divider {
+  display: none;
+}
+
 /* Mobile (<= 768px) */
 @media (max-width: 768px) {
+  .navbar {
+    top: 14px;
+    width: calc(100% - 28px);
+    height: 52px;
+    padding: 0 12px 0 18px;
+  }
+  .navbar-inner {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .mobile-nav-brand {
+    display: block;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+  .mobile-nav-divider {
+    display: block;
+    width: 1px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .mobile-toggle {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #f8fafc;
+    background: transparent;
+    border: none;
+  }
+
   #home.section {
     min-height: auto !important;
     padding-top: 96px !important;
@@ -4090,11 +4146,57 @@ html, body {
   .alfari-display-title {
     font-size: clamp(1.85rem, 7.5vw, 2.4rem);
   }
-  .alfari-stat-grid,
-  .alfari-portfolio-grid,
-  .projects-grid {
-    grid-template-columns: 1fr;
+
+  /* 2-Column Compact Grid on Mobile for Multi-Card Sections */
+  .alfari-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
+  .alfari-stat-card {
+    padding: 16px;
+  }
+  .alfari-stat-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .alfari-stat-card .stat-value {
+    font-size: 1.75rem;
+  }
+
+  .alfari-portfolio-grid,
+  #portfolio [data-portfolio-panel="certificates"] .grid-3,
+  #projects-container,
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .alfari-portfolio-body,
+  .cert-thumb-body,
+  .project-body {
+    padding: 12px;
+  }
+  .alfari-portfolio-title,
+  .cert-card-title,
+  .project-title {
+    font-size: 13.5px;
+    line-height: 1.3;
+  }
+  .alfari-portfolio-desc,
+  .project-desc {
+    font-size: 12px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .project-tags {
+    gap: 4px;
+  }
+  .project-tags .badge {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+
   .alfari-edu-card {
     padding: 16px;
     gap: 14px;
@@ -4103,15 +4205,56 @@ html, body {
     width: 48px;
     height: 48px;
   }
+
+  /* Mobile Contact Section Fixes */
+  #contact.section {
+    padding-top: 40px !important;
+    padding-bottom: 56px !important;
+  }
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
   .contact-layout > .card {
-    padding: 20px !important;
+    padding: 20px 16px !important;
+    border-radius: 16px;
+    width: 100%;
+    min-width: 0;
+  }
+  .contact-layout .form-group {
+    margin-bottom: 14px;
+  }
+  .contact-layout .form-input,
+  .contact-layout .form-textarea,
+  .contact-layout select.form-input {
+    width: 100%;
+    font-size: 14px;
+    padding: 11px 13px;
+    box-sizing: border-box;
+  }
+  .findme-stack {
+    gap: 10px;
   }
   .findme-card {
-    padding: 14px 16px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .findme-card-left {
+    min-width: 0;
+    gap: 12px;
+  }
+  .findme-card-left > div {
+    min-width: 0;
+  }
+  .findme-name {
+    font-size: 14px;
   }
   .findme-handle {
-    font-size: 12.5px;
-    word-break: break-word;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
   }
   .subpage-header {
     padding-top: 32px;

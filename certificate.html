@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css?v=7.7">
+  <link rel="stylesheet" href="css/style.css?v=7.8">
   <style>
     /* Styling khusus pratinjau sertifikat image */
     .cert-img-frame {
@@ -193,9 +193,17 @@
         <a href="index.html#contact" class="nav-item">Contact</a>
       </nav>
 
+      <span class="mobile-nav-brand">RafiDev<span class="brand-dot">.</span></span>
+
       <div class="nav-actions">
+        <span class="mobile-nav-divider" aria-hidden="true"></span>
         <button id="menu-toggle" class="mobile-toggle" aria-label="Buka Menu Mobile" aria-expanded="false">
-          &#9776;
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
         </button>
       </div>
     </div>
@@ -424,9 +432,9 @@
   </button>
 
   <!-- SCRIPTS -->
-  <script src="js/main.js?v=7.7"></script>
-  <script src="js/animations.js?v=7.7"></script>
-  <script src="js/motion.js?v=7.7"></script>
+  <script src="js/main.js?v=7.8"></script>
+  <script src="js/animations.js?v=7.8"></script>
+  <script src="js/motion.js?v=7.8"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const searchInput = document.getElementById('cert-search');
