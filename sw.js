@@ -3,18 +3,20 @@
  * M Rafi Hibatulloh Portfolio (v5.3)
  */
 
-const CACHE_NAME = 'rafi-portfolio-v10.2';
+const CACHE_NAME = 'rafi-portfolio-v10.3';
 const ASSETS_TO_CACHE = [
   './',
   'index.html',
   'projects.html',
   'certificate.html',
   'css/style.css',
+  'css/motion.css',
   'css/variables.css',
   'css/animations.css',
   'js/main.js',
   'js/animations.js',
   'js/motion.js',
+  'js/motion-ux.js',
   'js/projects.js',
   'manifest.json',
   'assets/jas.jpeg'

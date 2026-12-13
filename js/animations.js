@@ -17,35 +17,7 @@
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- 1. Top Reading Scroll Progress Bar ---
-  if (!prefersReduced) {
-    let progressBar = document.getElementById('scroll-progress-bar');
-    if (!progressBar) {
-      progressBar = document.createElement('div');
-      progressBar.id = 'scroll-progress-bar';
-      progressBar.className = 'scroll-progress-bar';
-      progressBar.setAttribute('aria-hidden', 'true');
-      document.body.prepend(progressBar);
-    }
-
-    let ticking = false;
-    function updateScrollProgress() {
-      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollHeight > 0) {
-        const scrolled = (window.scrollY / scrollHeight) * 100;
-        progressBar.style.transform = `scaleX(${Math.min(Math.max(scrolled, 0), 100) / 100})`;
-      }
-      ticking = false;
-    }
-
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        window.requestAnimationFrame(updateScrollProgress);
-        ticking = true;
-      }
-    }, { passive: true });
-    updateScrollProgress();
-  }
+  // --- 1. Top Reading Scroll Progress Bar is handled by GSAP ScrollTrigger in motion-ux.js ---
 
   // --- 2. Bidirectional Kinetic Scroll Reveal (Up & Down + Post-Loader Choreography) ---
   const autoCards = document.querySelectorAll(

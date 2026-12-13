@@ -67,6 +67,8 @@
 
     function applyFilters() {
       let visibleCount = 0;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const flipState = (window.Flip && !reduceMotion) ? window.Flip.getState(projectCards) : null;
 
       projectCards.forEach(card => {
         const title = (card.dataset.title || '').toLowerCase();
@@ -88,6 +90,18 @@
           card.style.display = 'none';
         }
       });
+
+      if (flipState && window.Flip) {
+        window.Flip.from(flipState, {
+          duration: 0.55,
+          ease: 'power3.inOut',
+          absolute: true,
+          stagger: 0.03,
+          onEnter: els => window.gsap && window.gsap.fromTo(els, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45 }),
+          onLeave: els => window.gsap && window.gsap.to(els, { opacity: 0, scale: 0.92, duration: 0.25 }),
+          onComplete: () => window.ScrollTrigger && window.ScrollTrigger.refresh()
+        });
+      }
 
       updateCategoryCounts();
 

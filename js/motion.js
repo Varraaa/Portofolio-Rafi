@@ -19,72 +19,7 @@
   const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
   const maxScroll = () => Math.max(0, root.scrollHeight - window.innerHeight);
 
-  // ---------------------------------------------------------------------------
-  // 1. Smooth wheel scrolling
-  // ---------------------------------------------------------------------------
-  if (finePointer) {
-    const state = { target: window.scrollY, current: window.scrollY, running: false };
-    const EASE = 0.085;
-
-    const canScrollInside = function (el, dy) {
-      while (el && el !== document.body && el !== root) {
-        if (el.nodeType === 1) {
-          const oy = getComputedStyle(el).overflowY;
-          if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
-            if (dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
-            if (dy < 0 && el.scrollTop > 0) return true;
-          }
-        }
-        el = el.parentElement;
-      }
-      return false;
-    };
-
-    const isLocked = function () {
-      if (root.classList.contains('is-loading')) return true;
-      if (getComputedStyle(document.body).overflow === 'hidden') return true;
-      return !!document.querySelector('.palette-overlay.open');
-    };
-
-    const loop = function () {
-      state.current += (state.target - state.current) * EASE;
-      if (Math.abs(state.target - state.current) < 0.5) {
-        state.current = state.target;
-        state.running = false;
-      }
-      window.scrollTo({ top: state.current, behavior: 'instant' });
-      if (state.running) requestAnimationFrame(loop);
-    };
-
-    window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || e.defaultPrevented || isLocked()) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (canScrollInside(e.target, e.deltaY)) return;
-
-      e.preventDefault();
-      let delta = e.deltaY;
-      if (e.deltaMode === 1) delta *= 40;
-      else if (e.deltaMode === 2) delta *= window.innerHeight;
-
-      if (!state.running) {
-        state.current = window.scrollY;
-        state.target = window.scrollY;
-      }
-      state.target = clamp(state.target + delta, 0, maxScroll());
-
-      if (!state.running) {
-        state.running = true;
-        requestAnimationFrame(loop);
-      }
-    }, { passive: false });
-
-    // Keyboard / scrollbar / anchor scrolling takes over cleanly
-    ['keydown', 'mousedown', 'touchstart'].forEach(function (evt) {
-      window.addEventListener(evt, function () {
-        state.running = false;
-      }, { passive: true });
-    });
-  }
+  // 1. Smooth wheel scrolling is handled by Lenis in motion-ux.js (no duplicate loop)
 
   // ---------------------------------------------------------------------------
   // 2. Scroll parallax
