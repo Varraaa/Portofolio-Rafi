@@ -335,24 +335,8 @@
       }
     });
 
-    // Attach click to thumbnails, zoom badge & quick-view buttons
+    // Attach click to thumbnails & zoom badge
     projectCards.forEach(card => {
-      // Add quick-view button to project actions if not present
-      const actions = card.querySelector('.project-actions');
-      if (actions && !actions.querySelector('.qv-trigger-btn')) {
-        const qvBtn = document.createElement('button');
-        qvBtn.type = 'button';
-        qvBtn.className = 'btn btn-outline btn-sm qv-trigger-btn';
-        qvBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:4px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>Detail</span>';
-        qvBtn.style.padding = '4px 10px';
-        qvBtn.style.fontSize = '11px';
-        qvBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          openQuickView(card);
-        });
-        actions.appendChild(qvBtn);
-      }
       const thumb = card.querySelector('.project-thumb');
       if (thumb) {
         const zoomBadge = document.createElement('span');

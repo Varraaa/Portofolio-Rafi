@@ -2820,27 +2820,38 @@ code, pre, .font-mono {
   position: absolute;
   top: 14px;
   right: 14px;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
   border-radius: 50%;
-  background: rgba(11, 18, 32, 0.85);
-  border: 1px solid var(--border-medium);
-  color: var(--text-primary);
-  font-size: 20px;
-  display: flex;
+  background: rgba(11, 18, 32, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 0;
   cursor: pointer;
-  z-index: 10;
-  transition: all 0.2s ease;
-  backdrop-filter: blur(8px);
+  z-index: 20;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.project-qv-close svg {
+  display: block;
 }
 
 .project-qv-close:hover {
   background: var(--accent-rose);
   border-color: var(--accent-rose);
   color: #fff;
-  transform: rotate(90deg);
+  transform: scale(1.06) rotate(90deg);
+}
+
+.project-qv-close:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
 }
 
 .project-qv-thumb-wrap {
@@ -4186,4 +4197,43 @@ html, body {
   height: 6px;
   border-radius: 50%;
   background: #3b82f6;
+}
+
+/* Silver moving edge gleam on #portfolio certificate cards */
+[data-portfolio-panel="certificates"] .cert-thumb-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+[data-portfolio-panel="certificates"] .cert-thumb-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: 16px;
+  background: conic-gradient(
+    from var(--silver-angle),
+    rgba(255, 255, 255, 0.06) 0deg,
+    rgba(255, 255, 255, 0.06) 275deg,
+    rgba(203, 213, 225, 0.65) 315deg,
+    #ffffff 336deg,
+    rgba(203, 213, 225, 0.5) 352deg,
+    rgba(255, 255, 255, 0.06) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+  animation: silverBorderOrbit 4.5s linear infinite;
+}
+
+[data-portfolio-panel="certificates"] .cert-thumb-card:nth-child(2)::before {
+  animation-delay: -1.5s;
+}
+
+[data-portfolio-panel="certificates"] .cert-thumb-card:nth-child(3)::before {
+  animation-delay: -3s;
 }

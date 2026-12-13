@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css?v=7.1">
+  <link rel="stylesheet" href="css/style.css?v=7.2">
 </head>
 <body>
 
@@ -430,7 +430,13 @@
   <!-- PROJECT QUICK-VIEW MODAL -->
   <div id="project-quickview-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="qv-modal-title">
     <div class="modal-dialog project-qv-dialog">
-      <button type="button" class="project-qv-close" id="qv-modal-close" aria-label="Tutup modal">&times;</button>
+      <button type="button" class="project-qv-close" id="qv-modal-close" aria-label="Tutup modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
       <div class="project-qv-thumb-wrap" id="qv-slider-wrap">
         <img id="qv-modal-img" src="" alt="Pratinjau Proyek">
         <button type="button" id="qv-prev-btn" class="qv-slider-btn qv-slider-prev" aria-label="Gambar sebelumnya" style="display:none;">
@@ -456,25 +462,22 @@
           <div id="qv-modal-tags" class="project-tags"></div>
         </div>
 
-        <div class="modal-actions" style="justify-content:space-between; width:100%; border-top:1px solid var(--border-subtle); padding-top:var(--space-4); flex-wrap:wrap; gap:10px;">
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a id="qv-modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm hover-lift" style="display:none;">
-              Kunjungi Web ↗
-            </a>
-            <a id="qv-modal-github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm hover-lift">
-              Repositori GitHub ↗
-            </a>
-          </div>
-          <button type="button" id="qv-modal-close-btn" class="btn btn-outline btn-sm">Tutup Pratinjau</button>
+        <div class="modal-actions" style="justify-content:flex-start; width:100%; border-top:1px solid var(--border-subtle); padding-top:var(--space-4); flex-wrap:wrap; gap:10px;">
+          <a id="qv-modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm hover-lift" style="display:none;">
+            Kunjungi Web ↗
+          </a>
+          <a id="qv-modal-github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm hover-lift">
+            Repositori GitHub ↗
+          </a>
         </div>
       </div>
     </div>
   </div>
 
   <!-- SCRIPTS -->
-  <script src="js/main.js?v=7.1"></script>
-  <script src="js/animations.js?v=7.1"></script>
-  <script src="js/motion.js?v=7.1"></script>
-  <script src="js/projects.js?v=7.1"></script>
+  <script src="js/main.js?v=7.2"></script>
+  <script src="js/animations.js?v=7.2"></script>
+  <script src="js/motion.js?v=7.2"></script>
+  <script src="js/projects.js?v=7.2"></script>
 </body>
 </html>
