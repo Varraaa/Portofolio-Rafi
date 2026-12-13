@@ -2809,6 +2809,10 @@ code, pre, .font-mono {
    ========================================================================== */
 .project-qv-dialog {
   max-width: 680px;
+  width: calc(100% - 24px);
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
   padding: 0;
   overflow: hidden;
   position: relative;
@@ -2857,6 +2861,7 @@ code, pre, .font-mono {
 
 .project-qv-thumb-wrap {
   position: relative;
+  flex-shrink: 0;
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #070a13;
@@ -2879,6 +2884,9 @@ code, pre, .font-mono {
 
 .project-qv-body {
   padding: var(--space-6) var(--space-8) var(--space-6) var(--space-8);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 .project-card .project-thumb {
@@ -4147,7 +4155,10 @@ html, body {
     font-size: clamp(1.85rem, 7.5vw, 2.4rem);
   }
 
-  /* 2-Column Compact Grid on Mobile for Multi-Card Sections */
+  /* Mobile Layout Rules:
+     - certificate.html (#certificates-grid): 2-column grid
+     - Experience & Training (.exp-training-list): 2x2 grid
+     - index.html 3 certificates & projects.html (#projects-container): 1-column stack */
   .alfari-stat-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
@@ -4162,39 +4173,60 @@ html, body {
     font-size: 1.75rem;
   }
 
-  .alfari-portfolio-grid,
-  #portfolio [data-portfolio-panel="certificates"] .grid-3,
-  #projects-container,
-  .cert-grid {
+  .exp-training-list {
+    display: grid !important;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 10px !important;
   }
-  .alfari-portfolio-body,
-  .cert-thumb-body,
-  .project-body {
-    padding: 12px;
+  .exp-training-list .alfari-edu-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 12px;
+    gap: 10px;
   }
-  .alfari-portfolio-title,
-  .cert-card-title,
-  .project-title {
+  .exp-training-list .alfari-stat-icon {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .exp-training-list .alfari-edu-info h4 {
     font-size: 13.5px;
     line-height: 1.3;
   }
-  .alfari-portfolio-desc,
-  .project-desc {
-    font-size: 12px;
-    line-height: 1.45;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .exp-training-list .alfari-edu-level {
+    font-size: 11.5px;
+    line-height: 1.4;
   }
-  .project-tags {
-    gap: 4px;
+
+  #certificates-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
   }
-  .project-tags .badge {
-    font-size: 10px;
-    padding: 2px 7px;
+  #certificates-grid .cert-thumb-body {
+    padding: 10px 12px;
+  }
+  #certificates-grid .cert-issuer {
+    font-size: 9.5px;
+  }
+  #certificates-grid .cert-card-title {
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+  #certificates-grid .cert-card-meta {
+    font-size: 10.5px;
+  }
+
+  .alfari-portfolio-grid,
+  #portfolio [data-portfolio-panel="certificates"] .grid-3,
+  #projects-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .project-qv-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 16px;
   }
 
   .alfari-edu-card {
