@@ -47,14 +47,14 @@
     updateScrollProgress();
   }
 
-  // --- 2. Kinetic IntersectionObserver Scroll Reveal (All Devices) ---
+  // --- 2. Bidirectional Kinetic Scroll Reveal (Up & Down + Post-Loader Choreography) ---
   const autoCards = document.querySelectorAll(
     '.alfari-edu-card, .alfari-stat-card, .alfari-portfolio-card, .cert-thumb-card, .alfari-tech-tile, .findme-card, .footer-main-grid > div'
   );
   autoCards.forEach((el, idx) => {
     if (!el.classList.contains('reveal') && !el.classList.contains('motion-reveal')) {
       el.classList.add('motion-reveal');
-      el.style.transitionDelay = `${(idx % 6) * 55}ms`;
+      el.style.transitionDelay = `${(idx % 6) * 85}ms`;
     }
   });
 
@@ -64,24 +64,27 @@
   if (!prefersReduced && 'IntersectionObserver' in window) {
     const revealTargets = document.querySelectorAll(revealSelector);
 
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
+        const images = entry.target.querySelectorAll('img');
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-
-          // If the element has child images or items, activate them smoothly
-          const images = entry.target.querySelectorAll('img');
           images.forEach(img => img.classList.add('active'));
-
-          observer.unobserve(entry.target);
+        } else {
+          entry.target.classList.remove('active');
+          images.forEach(img => img.classList.remove('active'));
         }
       });
     }, {
       threshold: 0.06,
-      rootMargin: '0px 0px -12px 0px'
+      rootMargin: '0px 0px -16px 0px'
     });
 
-    onReady(() => revealTargets.forEach(el => revealObserver.observe(el)));
+    onReady(() => {
+      setTimeout(() => {
+        revealTargets.forEach(el => revealObserver.observe(el));
+      }, 90);
+    });
 
     // Re-trigger crisp entrance when switching Portfolio tabs on any device
     document.querySelectorAll('[data-portfolio-tab]').forEach(tab => {
@@ -93,7 +96,8 @@
         void panel.offsetWidth;
         panel.classList.add('is-entering');
         panel.querySelectorAll('.reveal, .motion-reveal').forEach(child => {
-          child.classList.add('active');
+          child.classList.remove('active');
+          requestAnimationFrame(() => child.classList.add('active'));
         });
       });
     });
