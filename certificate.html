@@ -28,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css?v=8.6">
-  <link rel="stylesheet" href="css/motion.css?v=8.6">
+  <link rel="stylesheet" href="css/style.css?v=8.7">
+  <link rel="stylesheet" href="css/motion.css?v=8.7">
   <style>
     /* Styling khusus pratinjau sertifikat image */
     .cert-img-frame {
@@ -443,15 +443,15 @@
     <a href="index.html#contact">Hubungi Saya</a>
   </dialog>
 
-  <script src="js/main.js?v=8.6"></script>
-  <script src="js/animations.js?v=8.6"></script>
-  <script src="js/motion.js?v=8.6"></script>
+  <script src="js/main.js?v=8.7"></script>
+  <script src="js/animations.js?v=8.7"></script>
+  <script src="js/motion.js?v=8.7"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/SplitText.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/Flip.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
-  <script defer src="js/motion-ux.js?v=8.6"></script>
+  <script defer src="js/motion-ux.js?v=8.7"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const searchInput = document.getElementById('cert-search');
@@ -464,19 +464,37 @@
       let activeCat = 'all';
       let query = '';
 
-      function applyFilter() {
+      function applyFilter(animate) {
         let visible = 0;
+        const visibleItems = [];
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         items.forEach(item => {
           const catMatch = activeCat === 'all' || item.dataset.cat === activeCat;
           const textMatch = !query || (item.dataset.title || '').toLowerCase().includes(query);
           if (catMatch && textMatch) {
             item.style.display = '';
             item.classList.add('active');
+            visibleItems.push(item);
             visible++;
           } else {
             item.style.display = 'none';
           }
         });
+        if (animate && visibleItems.length && window.gsap && !reduceMotion) {
+          window.gsap.killTweensOf(visibleItems);
+          window.gsap.fromTo(
+            visibleItems,
+            { y: 14, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.42,
+              stagger: 0.04,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity,visibility'
+            }
+          );
+        }
         if (countEl) countEl.textContent = `Menampilkan ${visible} dari ${items.length} sertifikat`;
         if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
       }
@@ -486,14 +504,14 @@
           filterBtns.forEach(b => b.classList.remove('active'));
           this.classList.add('active');
           activeCat = this.dataset.certCat;
-          applyFilter();
+          applyFilter(true);
         });
       });
 
       if (searchInput) {
         searchInput.addEventListener('input', function () {
           query = this.value.toLowerCase().trim();
-          applyFilter();
+          applyFilter(false);
         });
       }
 
@@ -503,7 +521,7 @@
           query = '';
           if (searchInput) searchInput.value = '';
           filterBtns.forEach(b => b.classList.toggle('active', b.dataset.certCat === 'all'));
-          applyFilter();
+          applyFilter(true);
         });
       }
 

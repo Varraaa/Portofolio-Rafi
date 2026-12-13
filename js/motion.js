@@ -48,9 +48,9 @@
     register(head, 0.1);
   }
 
-  // Inner-image parallax: image drifts inside its (overflow-hidden) frame
-  document.querySelectorAll('.project-thumb img, .about-portrait-frame img').forEach(function (img) {
-    register(img, 0.08, { zoom: true, max: 28 });
+  // Inner-image parallax on About portrait only (avoid scaling all project card thumbnails on entry)
+  document.querySelectorAll('.about-portrait-frame img').forEach(function (img) {
+    register(img, 0.06, { zoom: true, max: 22 });
   });
 
   if (!items.length) return;

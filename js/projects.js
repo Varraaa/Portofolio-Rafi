@@ -65,10 +65,10 @@
       });
     }
 
-    function applyFilters() {
+    function applyFilters(animate) {
       let visibleCount = 0;
+      const visibleCards = [];
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const flipState = (window.Flip && !reduceMotion) ? window.Flip.getState(projectCards) : null;
 
       projectCards.forEach(card => {
         const title = (card.dataset.title || '').toLowerCase();
@@ -85,22 +85,27 @@
         if (matchesCategory && matchesSearch) {
           card.style.display = 'flex';
           card.classList.add('reveal', 'active');
+          visibleCards.push(card);
           visibleCount++;
         } else {
           card.style.display = 'none';
         }
       });
 
-      if (flipState && window.Flip) {
-        window.Flip.from(flipState, {
-          duration: 0.55,
-          ease: 'power3.inOut',
-          absolute: true,
-          stagger: 0.03,
-          onEnter: els => window.gsap && window.gsap.fromTo(els, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45 }),
-          onLeave: els => window.gsap && window.gsap.to(els, { opacity: 0, scale: 0.92, duration: 0.25 }),
-          onComplete: () => window.ScrollTrigger && window.ScrollTrigger.refresh()
-        });
+      if (animate && visibleCards.length && window.gsap && !reduceMotion) {
+        window.gsap.killTweensOf(visibleCards);
+        window.gsap.fromTo(
+          visibleCards,
+          { y: 14, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.42,
+            stagger: 0.045,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,visibility'
+          }
+        );
       }
 
       updateCategoryCounts();
@@ -120,7 +125,7 @@
     if (searchInput) {
       searchInput.addEventListener('input', function () {
         currentSearchTerm = this.value.toLowerCase().trim();
-        applyFilters();
+        applyFilters(false);
       });
     }
 
@@ -130,7 +135,7 @@
         filterButtons.forEach(b => b.classList.remove('active'));
         this.classList.add('active');
         currentCategory = (this.dataset.category || 'all').toLowerCase();
-        applyFilters();
+        applyFilters(true);
       });
     });
 
@@ -144,12 +149,12 @@
           if (b.dataset.category === 'all') b.classList.add('active');
           else b.classList.remove('active');
         });
-        applyFilters();
+        applyFilters(true);
       });
     }
 
-    // Initial run
-    applyFilters();
+    // Initial run (no layout-jump animation on initial load)
+    applyFilters(false);
 
     // --- 6. Project Quick-View Modal Controller ---
     const qvModal = document.getElementById('project-quickview-modal');
