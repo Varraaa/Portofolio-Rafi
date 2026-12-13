@@ -4073,3 +4073,117 @@ html, body {
     padding-bottom: 32px;
   }
 }
+
+/* ==========================================================================
+   PROJECT QUICK-VIEW SLIDER & FEATURE LIST
+   ========================================================================== */
+.project-qv-thumb-wrap {
+  position: relative;
+}
+
+.project-qv-thumb-wrap img {
+  transition: opacity 0.22s ease;
+}
+
+.qv-slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(7, 10, 24, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.qv-slider-btn:hover {
+  background: rgba(37, 99, 235, 0.9);
+  border-color: rgba(96, 165, 250, 0.7);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.qv-slider-prev { left: 12px; }
+.qv-slider-next { right: 12px; }
+
+.qv-slider-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(7, 10, 24, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 4;
+}
+
+.qv-slider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, width 0.2s ease;
+}
+
+.qv-slider-dot.active {
+  background: #3b82f6;
+  width: 18px;
+  border-radius: 999px;
+}
+
+.qv-slide-counter {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(7, 10, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #e2e8f0;
+  z-index: 4;
+}
+
+.qv-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-5) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qv-features-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.qv-features-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3b82f6;
+}

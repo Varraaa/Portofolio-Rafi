@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css?v=7.0">
+  <link rel="stylesheet" href="css/style.css?v=7.1">
 </head>
 <body>
 
@@ -137,10 +137,10 @@
         <div class="projects-filter-bar reveal reveal-delay-1" style="margin-top:var(--space-6);">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-3);">
             <div class="filter-pills" role="tablist">
-              <button type="button" class="filter-btn active" data-category="all">Semua (6)</button>
+              <button type="button" class="filter-btn active" data-category="all">Semua (7)</button>
               <button type="button" class="filter-btn" data-category="fullstack">Full-Stack (3)</button>
               <button type="button" class="filter-btn" data-category="frontend">Landing Page (3)</button>
-              <button type="button" class="filter-btn" data-category="game">Game (0)</button>
+              <button type="button" class="filter-btn" data-category="game">Game (1)</button>
             </div>
           </div>
         </div>
@@ -356,6 +356,45 @@
             </div>
           </article>
 
+          <!-- Project 7: Warzone Strike (Game) -->
+          <article class="card card-flush project-card tilt-card spotlight-card project-item reveal"
+                   data-title="Warzone Strike"
+                   data-category="game"
+                   data-tags="typescript three.js vite supabase web audio api electron game fps"
+                   data-gallery="assets/project/Game/loading-screen.jpeg|assets/project/Game/login.jpeg|assets/project/Game/loby.jpeg|assets/project/Game/ingame.jpeg"
+                   data-desc="Game First-Person Shooter (FPS) 3D bertema military wave-survival yang dibangun menggunakan TypeScript dan Three.js tanpa physics engine eksternal. Dilengkapi sistem 2D OBB collision, audio prosedural Web Audio API, autentikasi akun &amp; profil pemain, serta Global Leaderboard real-time berbasis Supabase."
+                   data-features="Infinite Wave Survival &amp; pertarungan Boss setiap kelipatan wave ke-5|Arsenal taktis (Sniper 10x scope, AKM, M4, RPG-7, Frag Grenade) &amp; Supply Drop|Custom 2D OBB Collision &amp; Procedural Audio Synthesizer (Web Audio API)|Register, Login, Profile Management, &amp; Global Leaderboard via Supabase|Offline-first score queue &amp; packaging aplikasi desktop via Electron (.exe / .AppImage)">
+            <div class="project-thumb">
+              <img src="assets/project/Game/loading-screen.jpeg" alt="Tangkapan layar Game Warzone Strike" loading="lazy">
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="badge badge-indigo">3D FPS Game</span>
+                <span class="font-mono text-dim" style="font-size:11px;">2026</span>
+              </div>
+              <h2 class="project-title">Warzone Strike</h2>
+              <p class="project-desc">
+                Game FPS 3D wave-survival berbasis browser &amp; desktop dengan Global Leaderboard.
+              </p>
+              <div class="project-tags">
+                <span class="badge">TypeScript</span>
+                <span class="badge">Three.js</span>
+                <span class="badge">Vite</span>
+                <span class="badge">Supabase</span>
+                <span class="badge">Web Audio API</span>
+                <span class="badge">Electron</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://warzone-strike.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link" style="color:var(--accent-primary);">
+                  Live Demo ↗
+                </a>
+                <a href="https://github.com/Varraaa" target="_blank" rel="noopener noreferrer" class="project-link">
+                  Source Code ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
         </div>
 
         <!-- EMPTY STATE -->
@@ -392,8 +431,16 @@
   <div id="project-quickview-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="qv-modal-title">
     <div class="modal-dialog project-qv-dialog">
       <button type="button" class="project-qv-close" id="qv-modal-close" aria-label="Tutup modal">&times;</button>
-      <div class="project-qv-thumb-wrap">
+      <div class="project-qv-thumb-wrap" id="qv-slider-wrap">
         <img id="qv-modal-img" src="" alt="Pratinjau Proyek">
+        <button type="button" id="qv-prev-btn" class="qv-slider-btn qv-slider-prev" aria-label="Gambar sebelumnya" style="display:none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" id="qv-next-btn" class="qv-slider-btn qv-slider-next" aria-label="Gambar berikutnya" style="display:none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+        <div id="qv-slider-dots" class="qv-slider-dots" style="display:none;"></div>
+        <span id="qv-slide-counter" class="qv-slide-counter" style="display:none;">1 / 1</span>
         <span id="qv-modal-badge" class="badge badge-cyan project-qv-badge"></span>
       </div>
       <div class="project-qv-body">
@@ -402,6 +449,7 @@
           <span id="qv-modal-year" class="font-mono text-dim" style="font-size:12px;"></span>
         </div>
         <p id="qv-modal-desc" class="modal-desc" style="font-size:var(--text-sm); line-height:1.6; margin-bottom:var(--space-4);"></p>
+        <ul id="qv-modal-features" class="qv-features-list" style="display:none;"></ul>
         
         <div style="margin-bottom:var(--space-5);">
           <span style="font-size:var(--text-xs); color:var(--text-dim); text-transform:uppercase; letter-spacing:0.05em; font-family:var(--font-mono); display:block; margin-bottom:8px;">Teknologi Utama:</span>
@@ -424,9 +472,9 @@
   </div>
 
   <!-- SCRIPTS -->
-  <script src="js/main.js?v=7.0"></script>
-  <script src="js/animations.js?v=7.0"></script>
-  <script src="js/motion.js?v=7.0"></script>
-  <script src="js/projects.js?v=7.0"></script>
+  <script src="js/main.js?v=7.1"></script>
+  <script src="js/animations.js?v=7.1"></script>
+  <script src="js/motion.js?v=7.1"></script>
+  <script src="js/projects.js?v=7.1"></script>
 </body>
 </html>

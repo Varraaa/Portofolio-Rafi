@@ -144,11 +144,94 @@
     const qvTitle = document.getElementById('qv-modal-title');
     const qvYear = document.getElementById('qv-modal-year');
     const qvDesc = document.getElementById('qv-modal-desc');
+    const qvFeatures = document.getElementById('qv-modal-features');
     const qvTags = document.getElementById('qv-modal-tags');
     const qvDemo = document.getElementById('qv-modal-demo');
     const qvGithub = document.getElementById('qv-modal-github');
     const qvClose = document.getElementById('qv-modal-close');
     const qvCloseBtn = document.getElementById('qv-modal-close-btn');
+    const qvPrevBtn = document.getElementById('qv-prev-btn');
+    const qvNextBtn = document.getElementById('qv-next-btn');
+    const qvDots = document.getElementById('qv-slider-dots');
+    const qvCounter = document.getElementById('qv-slide-counter');
+    const qvSliderWrap = document.getElementById('qv-slider-wrap');
+
+    let galleryImages = [];
+    let currentSlideIdx = 0;
+
+    function renderSlide(idx) {
+      if (!galleryImages.length || !qvImg) return;
+      currentSlideIdx = (idx + galleryImages.length) % galleryImages.length;
+      qvImg.style.opacity = '0.45';
+      qvImg.src = galleryImages[currentSlideIdx];
+      requestAnimationFrame(() => {
+        qvImg.style.opacity = '1';
+      });
+      if (qvCounter && galleryImages.length > 1) {
+        qvCounter.textContent = `${currentSlideIdx + 1} / ${galleryImages.length}`;
+      }
+      if (qvDots && galleryImages.length > 1) {
+        qvDots.querySelectorAll('.qv-slider-dot').forEach((dot, i) => {
+          dot.classList.toggle('active', i === currentSlideIdx);
+        });
+      }
+    }
+
+    function setupSlider(images, altText) {
+      galleryImages = images;
+      currentSlideIdx = 0;
+      if (qvImg) qvImg.alt = altText || 'Pratinjau Proyek';
+      const hasMultiple = galleryImages.length > 1;
+      if (qvPrevBtn) qvPrevBtn.style.display = hasMultiple ? 'inline-flex' : 'none';
+      if (qvNextBtn) qvNextBtn.style.display = hasMultiple ? 'inline-flex' : 'none';
+      if (qvCounter) qvCounter.style.display = hasMultiple ? 'inline-block' : 'none';
+      if (qvDots) {
+        qvDots.innerHTML = '';
+        qvDots.style.display = hasMultiple ? 'flex' : 'none';
+        if (hasMultiple) {
+          galleryImages.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'qv-slider-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Slide ${i + 1}`);
+            dot.addEventListener('click', (e) => {
+              e.stopPropagation();
+              renderSlide(i);
+            });
+            qvDots.appendChild(dot);
+          });
+        }
+      }
+      renderSlide(0);
+    }
+
+    if (qvPrevBtn) {
+      qvPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderSlide(currentSlideIdx - 1);
+      });
+    }
+    if (qvNextBtn) {
+      qvNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderSlide(currentSlideIdx + 1);
+      });
+    }
+
+    // Touch swipe support on slider
+    if (qvSliderWrap) {
+      let touchStartX = 0;
+      qvSliderWrap.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      qvSliderWrap.addEventListener('touchend', (e) => {
+        if (galleryImages.length <= 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          renderSlide(dx < 0 ? currentSlideIdx + 1 : currentSlideIdx - 1);
+        }
+      }, { passive: true });
+    }
 
     function openQuickView(card) {
       if (!qvModal) return;
@@ -161,12 +244,30 @@
       const tagEls = card.querySelectorAll('.project-tags .badge');
       const links = card.querySelectorAll('.project-actions a');
 
-      if (imgEl && qvImg) {
-        qvImg.src = imgEl.src;
-        qvImg.alt = imgEl.alt;
-      }
+      const galleryRaw = (card.dataset.gallery || '').trim();
+      const images = galleryRaw
+        ? galleryRaw.split('|').map(s => s.trim()).filter(Boolean)
+        : (imgEl ? [imgEl.src] : []);
+      setupSlider(images, imgEl ? imgEl.alt : '');
+
       if (titleEl && qvTitle) qvTitle.textContent = titleEl.textContent;
       if (descEl && qvDesc) qvDesc.textContent = card.dataset.desc || descEl.textContent;
+
+      if (qvFeatures) {
+        const featuresRaw = (card.dataset.features || '').trim();
+        qvFeatures.innerHTML = '';
+        if (featuresRaw) {
+          featuresRaw.split('|').map(s => s.trim()).filter(Boolean).forEach(feat => {
+            const li = document.createElement('li');
+            li.textContent = feat;
+            qvFeatures.appendChild(li);
+          });
+          qvFeatures.style.display = 'flex';
+        } else {
+          qvFeatures.style.display = 'none';
+        }
+      }
+
       if (badgeEl && qvBadge) {
         qvBadge.textContent = badgeEl.textContent;
         qvBadge.className = badgeEl.className;
@@ -196,7 +297,7 @@
             qvDemo.style.display = 'inline-flex';
           }
           foundDemo = true;
-        } else if (text.includes('github') || text.includes('repositori')) {
+        } else if (text.includes('github') || text.includes('repositori') || text.includes('source')) {
           if (qvGithub) qvGithub.href = href;
           foundGithub = true;
         }
@@ -224,8 +325,13 @@
     }
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && qvModal && qvModal.classList.contains('open')) {
+      if (!qvModal || !qvModal.classList.contains('open')) return;
+      if (e.key === 'Escape') {
         closeQuickView();
+      } else if (e.key === 'ArrowLeft' && galleryImages.length > 1) {
+        renderSlide(currentSlideIdx - 1);
+      } else if (e.key === 'ArrowRight' && galleryImages.length > 1) {
+        renderSlide(currentSlideIdx + 1);
       }
     });
 
