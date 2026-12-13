@@ -484,16 +484,16 @@
     }
   }
 
-  // If landing on index.html#section (e.g. from projects.html or certificate.html), scroll smoothly then clean URL to root
+  // If landing on index.html#section (e.g. from projects.html or certificate.html), jump cleanly without fighting Lenis
   if (isHomePage && window.location.hash) {
     const initialTarget = document.querySelector(window.location.hash);
     if (initialTarget) {
-      setTimeout(() => {
+      requestAnimationFrame(() => {
         const header = document.querySelector('.navbar');
         const headerOffset = header ? header.offsetHeight + 20 : 80;
         const top = initialTarget.getBoundingClientRect().top + window.pageYOffset - headerOffset;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }, 120);
+        window.scrollTo(0, Math.max(0, top));
+      });
     }
   }
   cleanRootUrl();
