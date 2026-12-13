@@ -76,8 +76,8 @@
         }
       });
     }, {
-      threshold: 0.06,
-      rootMargin: '0px 0px -16px 0px'
+      threshold: 0.04,
+      rootMargin: '20px 0px 20px 0px'
     });
 
     onReady(() => {

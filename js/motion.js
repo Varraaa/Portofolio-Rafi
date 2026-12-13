@@ -24,7 +24,7 @@
   // ---------------------------------------------------------------------------
   if (finePointer) {
     const state = { target: window.scrollY, current: window.scrollY, running: false };
-    const EASE = 0.1;
+    const EASE = 0.085;
 
     const canScrollInside = function (el, dy) {
       while (el && el !== document.body && el !== root) {
