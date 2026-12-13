@@ -3877,7 +3877,7 @@ code, pre, .font-mono {
   align-items: center;
   justify-content: space-between;
   padding: 15px 20px;
-  background: rgba(11, 14, 28, 0.88);
+  background: rgba(11, 14, 28, 0.40);
   border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 14px;
   text-decoration: none;
@@ -4287,4 +4287,24 @@ html, body {
 
 [data-portfolio-panel="certificates"] .cert-thumb-card:nth-child(3)::before {
   animation-delay: -3s;
+}
+
+/* Translucent glass Contact cards (Hubungi & FIND ME) so rising stars shine through */
+.contact-layout > .card {
+  background: rgba(8, 11, 24, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contact-layout .form-input,
+.contact-layout .form-textarea,
+.contact-layout select.form-input {
+  background: rgba(12, 16, 32, 0.45) !important;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+.contact-layout select.form-input option {
+  background: #0a0e1c;
+  color: #f0f0ff;
 }
