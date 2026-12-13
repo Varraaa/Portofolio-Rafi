@@ -473,7 +473,31 @@
     });
   }
 
-  // --- 8. Universal Smooth Scrolling for Anchor Links ---
+  // --- 8. Universal Smooth Scrolling & Clean Root URL on Landing Page ---
+  const isHomePage = !/\/(projects|certificate|about|contact|project-detail)\.html/i.test(window.location.pathname);
+
+  function cleanRootUrl() {
+    if (!isHomePage || !window.location.protocol.startsWith('http') || !history.replaceState) return;
+    if (window.location.pathname.endsWith('/index.html') || window.location.hash) {
+      const cleanPath = window.location.pathname.replace(/index\.html$/i, '') || '/';
+      history.replaceState(null, '', cleanPath);
+    }
+  }
+
+  // If landing on index.html#section (e.g. from projects.html or certificate.html), scroll smoothly then clean URL to root
+  if (isHomePage && window.location.hash) {
+    const initialTarget = document.querySelector(window.location.hash);
+    if (initialTarget) {
+      setTimeout(() => {
+        const header = document.querySelector('.navbar');
+        const headerOffset = header ? header.offsetHeight + 20 : 80;
+        const top = initialTarget.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }, 120);
+    }
+  }
+  cleanRootUrl();
+
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
@@ -491,10 +515,7 @@
             behavior: 'smooth'
           });
 
-          // Update URL hash without abrupt jump
-          if (history.pushState) {
-            history.pushState(null, null, targetId);
-          }
+          cleanRootUrl();
         }
       }
     });
