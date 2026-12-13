@@ -200,31 +200,33 @@
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = width < 768 ? 55 : 115;
+      const count = width < 768 ? 75 : 150;
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.35 + 0.3,
-        alpha: Math.random() * 0.65 + 0.2,
-        speed: Math.random() * 0.015 + 0.005,
+        r: Math.random() * 1.45 + 0.35,
+        alpha: Math.random() * 0.7 + 0.24,
+        speed: Math.random() * 0.018 + 0.006,
+        vy: -(Math.random() * 0.38 + 0.14),
+        vx: (Math.random() - 0.5) * 0.08,
         phase: Math.random() * Math.PI * 2,
-        tint: Math.random() > 0.72 ? '160, 196, 255' : '240, 240, 255'
+        tint: Math.random() > 0.65 ? '160, 196, 255' : '240, 244, 255'
       }));
     }
 
     function spawnShooter() {
-      if (shooters.length >= 2) return;
+      if (shooters.length >= 5) return;
       shooters.push({
-        x: Math.random() * width * 0.8 + width * 0.1,
-        y: Math.random() * height * 0.35,
-        len: Math.random() * 90 + 70,
-        vx: -(Math.random() * 5 + 6),
-        vy: Math.random() * 3 + 3,
+        x: Math.random() * width * 0.85 + width * 0.12,
+        y: Math.random() * height * 0.45,
+        vx: -(Math.random() * 6 + 6.5),
+        vy: Math.random() * 3.5 + 2.8,
         life: 1
       });
     }
 
     resize();
+    spawnShooter();
     window.addEventListener('resize', resize);
 
     let lastShooter = performance.now();
@@ -232,34 +234,49 @@
       ctx.clearRect(0, 0, width, height);
 
       for (const s of stars) {
-        const twinkle = 0.55 + 0.45 * Math.sin(now * s.speed * 0.12 + s.phase);
+        s.y += s.vy;
+        s.x += s.vx;
+        if (s.y < -4) {
+          s.y = height + 4;
+          s.x = Math.random() * width;
+        }
+        if (s.x < -4) s.x = width + 4;
+        else if (s.x > width + 4) s.x = -4;
+
+        const twinkle = 0.58 + 0.42 * Math.sin(now * s.speed * 0.12 + s.phase);
         ctx.fillStyle = `rgba(${s.tint}, ${(s.alpha * twinkle).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      if (now - lastShooter > 3600 + Math.random() * 3500) {
+      if (now - lastShooter > 950 + Math.random() * 1400) {
         spawnShooter();
         lastShooter = now;
       }
 
       for (let i = shooters.length - 1; i >= 0; i--) {
         const sh = shooters[i];
-        const grad = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 8, sh.y - sh.vy * 8);
-        grad.addColorStop(0, `rgba(219, 234, 254, ${sh.life.toFixed(2)})`);
+        const grad = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 10, sh.y - sh.vy * 10);
+        grad.addColorStop(0, `rgba(239, 246, 255, ${sh.life.toFixed(2)})`);
+        grad.addColorStop(0.35, `rgba(147, 197, 253, ${(sh.life * 0.65).toFixed(2)})`);
         grad.addColorStop(1, 'rgba(44, 103, 237, 0)');
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.7;
         ctx.beginPath();
         ctx.moveTo(sh.x, sh.y);
-        ctx.lineTo(sh.x - sh.vx * 8, sh.y - sh.vy * 8);
+        ctx.lineTo(sh.x - sh.vx * 10, sh.y - sh.vy * 10);
         ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${sh.life.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sh.x, sh.y, 1.5, 0, Math.PI * 2);
+        ctx.fill();
 
         sh.x += sh.vx;
         sh.y += sh.vy;
-        sh.life -= 0.018;
-        if (sh.life <= 0 || sh.x < -120 || sh.y > height + 120) {
+        sh.life -= 0.013;
+        if (sh.life <= 0 || sh.x < -140 || sh.y > height + 140) {
           shooters.splice(i, 1);
         }
       }
