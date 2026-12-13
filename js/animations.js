@@ -352,7 +352,7 @@
   // --- 6. Hero Role Typing & Portfolio Tab Switcher (alfari.my.id style) ---
   const heroRoleEl = document.getElementById('hero-typing-role-text');
   if (heroRoleEl) {
-    const roles = ['Full-Stack & Web Developer', 'Laravel & PHP Specialist', 'Modern UI/UX Engineer'];
+    const roles = ['Junior Full-Stack & Web Developer', 'Laravel & PHP Specialist', 'Modern UI/UX Engineer'];
     let rIdx = 0, cIdx = 0, deleting = false;
     function stepRole() {
       const word = roles[rIdx];
